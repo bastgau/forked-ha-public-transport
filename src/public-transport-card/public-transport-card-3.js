@@ -184,5 +184,5 @@ if (!customElements.get('public-transport-mobility-card')) {
   });
 }
 if (transportDefined) {
-  console.info(`%c PUBLIC-TRANSPORT-CARD %c v${TRANSPORT_CARD_VERSION} `, 'color:#fff;background:#00897b;font-weight:700', 'color:#00897b;background:#fff');
+  console.info(`%c PUBLIC-TRANSPORT-CARD %c v${TRANSPORT_CARD_VERSION} `, 'color:#fff;background:#4396f1;font-weight:700', 'color:#4396f1;background:#fff');
 }

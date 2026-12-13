@@ -11,5 +11,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/juju35/ha-public-transport/issues",
   "requirements": [],
-  "version": "1.9.0"
+  "version": "1.9.1"
 }
