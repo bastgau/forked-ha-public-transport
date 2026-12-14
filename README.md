@@ -97,7 +97,7 @@ Through GTFS-RT: Toulouse (Tisséo), Montpellier (TaM), Bordeaux (TBM), Nantes (
 <summary>Every network the GTFS-RT provider offers, by area</summary>
 
 <!-- networks:start -->
-220 networks, from the [transport.data.gouv.fr](https://transport.data.gouv.fr) catalogue (refreshed every week; the setup form always reads the current catalogue).
+218 networks, from the [transport.data.gouv.fr](https://transport.data.gouv.fr) catalogue (refreshed every week; the setup form always reads the current catalogue).
 
 | City / area | Network | Alerts |
 |---|---|---|
@@ -113,7 +113,7 @@ Through GTFS-RT: Toulouse (Tisséo), Montpellier (TaM), Bordeaux (TBM), Nantes (
 | Arles-Crau-Camargue-Montagnette | [Réseau urbain Envia](https://transport.data.gouv.fr/datasets/donnees-statiques-et-temps-reels-reseau-envia) | — |
 | Arras | [Réseau urbain Artis](https://transport.data.gouv.fr/datasets/reseau-de-transport-artis) | — |
 | Auray Quiberon Terre Atlantique | [Réseau urbain Glazgo](https://transport.data.gouv.fr/datasets/reseau-urbain-glazgo) | Yes |
-| Auxerrois | [Réseau urbain Léo](https://transport.data.gouv.fr/datasets/reseau-de-transports-en-commun-de-la-communaute-dagglomeration-de-lauxerrois) | Yes |
+| Auxerrois | [Réseau urbain Léo](https://transport.data.gouv.fr/datasets/reseau-de-transports-en-commun-de-la-communaute-dagglomeration-de-lauxerrois) | — |
 | Bagnères-de-Bigorre, Barèges, Campan | [Navettes Bagnères-de-Bigorre - La Mongie](https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-des-navettes-de-la-ligne-bagneres-la-mongie-gtfs-gtfs-rt) | — |
 | Bar-le-Duc - Sud Meuse | [Réseau urbain TUB](https://transport.data.gouv.fr/datasets/fr-200052264-t0003-0000-1) | — |
 | Bassin d'Aubenas | [Réseau urbain Tout'enbus](https://transport.data.gouv.fr/datasets/donnees-theoriques-et-temps-reel) | Yes |
@@ -132,7 +132,7 @@ Through GTFS-RT: Toulouse (Tisséo), Montpellier (TaM), Bordeaux (TBM), Nantes (
 | Bretagne | [Réseau interurbain BreizhGo Car](https://transport.data.gouv.fr/datasets/breizhgo-car) | — |
 | Cannes Pays de Lérins | [Réseau urbain Palmbus](https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-gtfs-gtfs-rt-du-reseau-palmbus-cannes-pays-de-lerins) | — |
 | Carcassonne Agglo | [Réseau urbain RTCA](https://transport.data.gouv.fr/datasets/reseau-rtca) | — |
-| Caux - Austreberthe | [Réseau urbain MOCA](https://transport.data.gouv.fr/datasets/moca-communaute-de-communes-caux-austreberthe) | Yes |
+| Caux - Austreberthe | [Réseau urbain MOCA](https://transport.data.gouv.fr/datasets/moca-communaute-de-communes-caux-austreberthe) | — |
 | Caux Seine Agglo | [Réseau urbain REZO'BUS](https://transport.data.gouv.fr/datasets/reseau-urbain-caux-seine-mobilite-rezobus) | Yes |
 | Cavalaire-sur-Mer | [Réseau urbain estival Cavalaire](https://transport.data.gouv.fr/datasets/golfe-de-saint-tropez-donnees-mobilite-tc-cavalaire-ete) | — |
 | Cavalaire-sur-Mer | [Réseau urbain hivernal Cavalaire](https://transport.data.gouv.fr/datasets/golfe-de-saint-tropez-donnees-mobilite-tc-cavalaire-sur-mer-hiver) | — |
@@ -163,7 +163,7 @@ Through GTFS-RT: Toulouse (Tisséo), Montpellier (TaM), Bordeaux (TBM), Nantes (
 | Epinal | [Réseau urbain Imagine](https://transport.data.gouv.fr/datasets/fr-200052264-t0009-0000-1) | — |
 | Espace Sud de la Martinique | [Réseau urbain de la zone Sud (CAESM)](https://transport.data.gouv.fr/datasets/gtfs-urbain-de-la-zone-sud) | Yes |
 | Estérel Côte d'Azur Agglomération | [Réseau urbain Le Bus](https://transport.data.gouv.fr/datasets/reseau-transport-urbain-le-bus) | Yes |
-| Evreux Portes de Normandie | [Réseau urbain Transurbain](https://transport.data.gouv.fr/datasets/transurbain-evreux-portes-de-normandie) | Yes |
+| Evreux Portes de Normandie | [Réseau urbain Transurbain](https://transport.data.gouv.fr/datasets/transurbain-evreux-portes-de-normandie) | — |
 | Fécamp Caux Littoral Agglomération | [Réseau urbain Ficibus](https://transport.data.gouv.fr/datasets/ficibus-fecamp-caux-littoral) | — |
 | Figeac | [Réseau urbain Figeac - Le Bus](https://transport.data.gouv.fr/datasets/horaires-theoriques-du-reseau-figeac-le-bus-gtfs) | Yes |
 | Flers Agglo | [Réseau scolaire de Flers](https://transport.data.gouv.fr/datasets/reseau-nemus) | — |
@@ -180,7 +180,7 @@ Through GTFS-RT: Toulouse (Tisséo), Montpellier (TaM), Bordeaux (TBM), Nantes (
 | Giverny, Vernon | [Navette estivale SNGO! Giverny Vernon - Gare SNCF](https://transport.data.gouv.fr/datasets/giverny-vernon-gare-sncf) | — |
 | Golfe du Morbihan - Vannes Agglomération | [Réseau urbain Kicéo](https://transport.data.gouv.fr/datasets/reseau-urbain-kiceo) | — |
 | Grand Angoulême | [Réseau urbain Möbius](https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-reseau-mobius) | — |
-| Grand Auch Coeur de Gascogne | [Réseau urbain Alliance](https://transport.data.gouv.fr/datasets/gtfs-reseau-alliance-bus-grand-auch) | Yes |
+| Grand Auch Coeur de Gascogne | [Réseau urbain Alliance](https://transport.data.gouv.fr/datasets/gtfs-reseau-alliance-bus-grand-auch) | — |
 | Grand Avignon | [Réseau urbain Orizo](https://transport.data.gouv.fr/datasets/reseau-orizo-grand-avignon) | — |
 | Grand Calais Terres et Mers, Guînes | [Réseau urbain SITAC](https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-aux-formats-gtfs-et-gtfs-rt-du-reseau-sitac) | Yes |
 | Grand Chambéry | [Réseau urbain Synchro Bus](https://transport.data.gouv.fr/datasets/arrets-et-horaires-theoriques-bus-temps-reel) | Yes |
@@ -209,7 +209,7 @@ Through GTFS-RT: Toulouse (Tisséo), Montpellier (TaM), Bordeaux (TBM), Nantes (
 | Lamballe Terre et Mer | [Réseau urbain Distribus](https://transport.data.gouv.fr/datasets/reseau-urbain-distribus) | — |
 | Lannion-Trégor Communauté | [Réseau urbain Tilt](https://transport.data.gouv.fr/datasets/tilt-lannion-tregor-communaute) | — |
 | Lavaur | [Réseau urbain LISATIS](https://transport.data.gouv.fr/datasets/reseau-de-transport-urbain-lisatis) | Yes |
-| Le Gesnois Bilurien, Maine Coeur de Sarthe, Orée de Bercé - Belinois, Champagne Conlinoise et du Pays de Sillé (+2) | [Réseau urbain Illygo](https://transport.data.gouv.fr/datasets/reseau-urbain-illygo) | — |
+| Le Gesnois Bilurien, Maine Coeur de Sarthe, Orée de Bercé - Belinois, Champagne Conlinoise et du Pays de Sillé (+2) | [Réseau urbain Illygo](https://transport.data.gouv.fr/datasets/reseau-urbain-illygo) | Yes |
 | Le Grand Narbonne | [Réseau urbain Citibus](https://transport.data.gouv.fr/datasets/offre-de-transport-communaute-dagglomeration-le-grand-narbonne) | Yes |
 | Le Havre Seine Métropole | [Réseau urbain LiA](https://transport.data.gouv.fr/datasets/reseau-de-transport-en-commun-lia-gtfs-siri) | Yes |
 | Le Mans Métropole | [Réseau urbain SETRAM](https://transport.data.gouv.fr/datasets/gtfs-du-reseau-des-transports-bus-et-tramway-setram-circulant-sur-le-territoire-le-mans-metropole) | — |
@@ -235,7 +235,7 @@ Through GTFS-RT: Toulouse (Tisséo), Montpellier (TaM), Bordeaux (TBM), Nantes (
 | Montluçon Communauté | [Réseau urbain Maelis](https://transport.data.gouv.fr/datasets/horaires-theoriques-et-reel-du-reseau-maelis-montlucon-communaute-gtfs) | — |
 | Montpellier Méditerranée Métropole | [Réseau urbain TaM](https://transport.data.gouv.fr/datasets/offre-de-transport-tam-en-temps-reel-gtfs-rt-urbain-et-suburbain) | Yes |
 | Moselle et Madon, Pays du Sel et du Vermois, Bassin de Pompey, Métropole du Grand Nancy | [Réseau urbain SUB - Nancy](https://transport.data.gouv.fr/datasets/fr-200052264-t0039-0000-1) | — |
-| Moulins Communauté | [Réseau urbain Aléo](https://transport.data.gouv.fr/datasets/donnees-du-reseau-de-transport-aleo) | — |
+| Moulins Communauté | [Réseau urbain Aléo](https://transport.data.gouv.fr/datasets/donnees-du-reseau-de-transport-aleo) | Yes |
 | Mulhouse Alsace Agglomération | [Réseau urbain Solea](https://transport.data.gouv.fr/datasets/fr-200052264-t0014-0000-1) | Yes |
 | Nantes Métropole | [Réseau urbain Naolib](https://transport.data.gouv.fr/datasets/reseau-de-transports-collectifs-naolib) | Yes |
 | Nîmes Métropole | [Réseau urbain Tango](https://transport.data.gouv.fr/datasets/offre-de-transport-du-reseau-tango-de-nimes-metropole-gtfs-gtfs-rt) | — |
@@ -247,6 +247,7 @@ Through GTFS-RT: Toulouse (Tisséo), Montpellier (TaM), Bordeaux (TBM), Nantes (
 | Pays Basque, Ondres, Saint-Martin-de-Seignanx, Tarnos | [Réseau interurbain TXIK TXAK](https://transport.data.gouv.fr/datasets/offre-transport-du-reseau-txik-txak) | — |
 | Pays d'Evian Vallée d'Abondance | [Réseau urbain EVA'D](https://transport.data.gouv.fr/datasets/donnees-du-reseau-evad-1) | — |
 | Pays d'Oise et d'Halatte | [Réseau urbain TOHM](https://transport.data.gouv.fr/datasets/donnees-theoriques-et-temps-reel-du-reseau-tohm-communaute-de-communes-des-pays-doise-et-dhalatte) | — |
+| Pays d'Orange en Provence | [Réseau urbain TCVO](https://transport.data.gouv.fr/datasets/transport-en-commun-de-la-ville-dorange-ccpop-1) | — |
 | Pays de Honfleur-Beuzeville | [Réseau urbain Hobus](https://transport.data.gouv.fr/datasets/hobus-honfleur) | — |
 | Pays de l'Or | [Réseau urbain Transp’Or](https://transport.data.gouv.fr/datasets/offre-transport-en-commun-du-reseau-transpor-gtfs) | — |
 | Pays de la Loire | [Réseau interurbain Aléop - Pays de la Loire](https://transport.data.gouv.fr/datasets/arrets-horaires-et-circuits-des-lignes-de-transports-aleop-1) | Yes |
@@ -289,17 +290,14 @@ Through GTFS-RT: Toulouse (Tisséo), Montpellier (TaM), Bordeaux (TBM), Nantes (
 | Sablons | [Réseau urbain Sablons Bus](https://transport.data.gouv.fr/datasets/donnees-theoriques-et-temps-reel-du-reseau-sablons-bus-communaute-de-communes-des-sablons) | — |
 | Saint-Avold Synergie | [Réseau urbain Transavold](https://transport.data.gouv.fr/datasets/fr-200052264-t0015-0000-1) | — |
 | Saint-Dié-des-Vosges | [Réseau urbain Sylvia](https://transport.data.gouv.fr/datasets/fr-200052264-t0016-0000-1) | Yes |
-| Saint-Étienne Métropole | [Réseau urbain STAS](https://transport.data.gouv.fr/datasets/horaires-du-reseau-stas) | — |
 | Saint-Louis Agglomération | [Réseau urbain Distribus](https://transport.data.gouv.fr/datasets/fr-200052264-t0017-0000-1) | — |
 | Saint-Sulpice-la-Pointe | [Réseau urbain ST SULPICE LA POINTE](https://transport.data.gouv.fr/datasets/reseau-de-transport-urbain-de-la-ville-de-st-sulpice-la-pointe) | — |
-| Saint-Tropez | [Réseau urbain Navette Saint-Tropez](https://transport.data.gouv.fr/datasets/golfe-de-saint-tropez-donnees-mobilite-tc-navette-reguliere-saint-tropez) | — |
 | Saintes - Grandes Rives - L'Agglo | [Réseau urbain Buss](https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-du-reseau-buss-saintes-gtfs-gtfs-rt) | — |
 | Sarlat-la-Canéda | [Réseau urbain Sarlat Bus](https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-du-reseau-sarlatbus-gtfs-gtfs-rt) | — |
 | Seine Normandie Agglomération | [Réseau urbain SNgo!](https://transport.data.gouv.fr/datasets/sngo-vernon-les-andelys-seine-normandie-agglo) | — |
 | Seine-Eure | [Réseau urbain et scolaire SEMO](https://transport.data.gouv.fr/datasets/semo-val-de-reuil-louviers-seine-eure-agglo) | Yes |
 | Sélestat | [Réseau urbain ELSA](https://transport.data.gouv.fr/datasets/offre-de-transport-du-reseau-elsa-petr-selestat-alsace-centrale) | — |
 | Sète Agglopôle Méditerranée | [Réseau urbain Sète Agglopole Mobilité](https://transport.data.gouv.fr/datasets/reseau-bus-sete-agglopole-mobilite) | — |
-| Spelunca-Liamone | [Réseau urbain U Vagabondu](https://transport.data.gouv.fr/datasets/u-vagabondu) | Yes |
 | Sud | [Réseau urbain CarSud](https://transport.data.gouv.fr/datasets/referentiel-topologique-reseau-carsud) | — |
 | Sud Corse | [Réseau urbain A Citadina](https://transport.data.gouv.fr/datasets/reseau-a-citadina-porto-vecchio-horaires-theoriques-et-temps-reel) | Yes |
 | Sud Estuaire | [Réseau urbain Brévibus](https://transport.data.gouv.fr/datasets/reseau-urbain-brevibus) | Yes |
@@ -311,7 +309,7 @@ Through GTFS-RT: Toulouse (Tisséo), Montpellier (TaM), Bordeaux (TBM), Nantes (
 | Tignes | [Navettes saisonnières Tignes](https://transport.data.gouv.fr/datasets/navettes-tignes) | — |
 | Tours Métropole Val de Loire | [Réseau urbain et périurbain Fil Bleu](https://transport.data.gouv.fr/datasets/fil-bleu-syndicat-des-mobilites-gtfs-gtfs-rt) | Yes |
 | Troyes Champagne Métropole | [Réseau urbain TCAT](https://transport.data.gouv.fr/datasets/donnees-tcat-troyes-champagne-metropole-1) | — |
-| Val-d'Isère | [Navettes saisonnières Val d'Isère](https://transport.data.gouv.fr/datasets/navettes-val-disere) | — |
+| Val-d'Isère | [Navettes saisonnières Val d'Isère](https://transport.data.gouv.fr/datasets/navettes-val-disere) | Yes |
 | Valence Romans Agglo | [Réseau urbain Citéa](https://transport.data.gouv.fr/datasets/ce-jeu-de-donnees-contient-la-liste-des-arrets-des-horaires-et-des-parcours-theoriques-du-reseau-de-transport-urbain-et-interurbain-de-vrm) | — |
 | Valenciennes Métropole, Porte du Hainaut | [Réseau urbain Transvilles](https://transport.data.gouv.fr/datasets/simouv-horaires-theoriques-format-gtfs-et-temps-reel-format-siri-transvilles-valenciennes) | — |
 | Vallée de Chamonix-Mont-Blanc | [Réseau urbain Chamonix](https://transport.data.gouv.fr/datasets/gtfs-reseau-chamonix-mobilite) | Yes |
