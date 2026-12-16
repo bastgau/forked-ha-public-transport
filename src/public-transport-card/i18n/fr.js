@@ -35,6 +35,7 @@ export default {
   late_short: '+{n} min',
   early_short: '−{n} min',
   mode_bus: 'Bus',
+  mode_train: 'Train',
   mode_metro: 'Métro',
   mode_tram: 'Tram',
   nearby: 'Autour de l’arrêt',

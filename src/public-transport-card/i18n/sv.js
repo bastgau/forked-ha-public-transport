@@ -35,6 +35,7 @@ export default {
   late_short: '+{n} min',
   early_short: '−{n} min',
   mode_bus: 'Buss',
+  mode_train: 'Tåg',
   mode_metro: 'Tunnelbana',
   mode_tram: 'Spårvagn',
   nearby: 'Runt hållplatsen',

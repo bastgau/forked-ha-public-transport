@@ -313,14 +313,14 @@ export class TransportCard extends HTMLElement {
     return !!s.st && s.st.state !== 'unavailable' && !!transportDepartures(s.st.attributes);
   }
 
-  // The departures of the given stops, in time order, each with the mode of its stop.
+  // The departures of the given stops, in time order, each with its line mode or the stop fallback.
   _merged(stops, now) {
     var all = [];
     stops.forEach((s) => {
       if (!this._usable(s)) return;
       var mode = transportMode(s.st.attributes.mode);
       this._valid(s.st.attributes, now).forEach((d) => {
-        all.push(Object.assign({}, d, { _mode: mode }));
+        all.push(Object.assign({}, d, { _mode: transportMode(d.mode || mode) }));
       });
     });
     return all.sort((x, y) => Date.parse(x.departure) - Date.parse(y.departure));

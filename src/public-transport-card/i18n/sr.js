@@ -35,6 +35,7 @@ export default {
   late_short: '+{n} мин',
   early_short: '−{n} мин',
   mode_bus: 'Аутобус',
+  mode_train: 'Воз',
   mode_metro: 'Метро',
   mode_tram: 'Трамвај',
   nearby: 'Око стајалишта',

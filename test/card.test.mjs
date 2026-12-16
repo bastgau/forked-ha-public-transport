@@ -814,3 +814,14 @@ test('charter: no filled button — only the frosted header buttons of the banne
   }
   assert.match(css, /\.tab\.active \{ color: var\(--primary-text-color\); border-bottom-color: var\(--tp-accent\); \}/);
 });
+
+test('the next line selects the train or bus illustration at a mixed stop (#59)', () => {
+  const render = (mode) => {
+    const st = stopState({}, { mode: 'bus', departures: [{ ...dep('TER', 3), mode }, dep('C4', 9)] });
+    return makeCard(TransportCard, {}, { 'sensor.m': st })._renderFull([{ id: 'sensor.m', st }], TransportI18n.en);
+  };
+  assert.match(render('train'), /class="banner train/);
+  assert.match(render('train'), /class="ground g-rail"/);
+  assert.match(render('bus'), /class="banner bus/);
+  assert.match(render(undefined), /class="banner bus/);
+});

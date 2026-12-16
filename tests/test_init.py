@@ -90,6 +90,7 @@ async def test_stop_sensor(hass, aioclient_mock) -> None:
     assert [d["line"] for d in a["departures"]] == ["C4", "11", "C4"]
     first = a["departures"][0]
     assert first["color"] == "#e30613"
+    assert first["mode"] == "bus"
     assert first["text_color"] == "#ffffff"
     assert first["realtime"] is True
     assert first["delay"] == 2

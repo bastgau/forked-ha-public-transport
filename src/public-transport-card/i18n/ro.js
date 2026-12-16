@@ -35,6 +35,7 @@ export default {
   late_short: '+{n} min',
   early_short: '−{n} min',
   mode_bus: 'Autobuz',
+  mode_train: 'Tren',
   mode_metro: 'Metrou',
   mode_tram: 'Tramvai',
   nearby: 'În jurul stației',

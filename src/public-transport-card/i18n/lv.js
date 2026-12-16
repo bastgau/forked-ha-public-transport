@@ -35,6 +35,7 @@ export default {
   late_short: '+{n} min',
   early_short: '−{n} min',
   mode_bus: 'Autobuss',
+  mode_train: 'Vilciens',
   mode_metro: 'Metro',
   mode_tram: 'Tramvajs',
   nearby: 'Ap pieturu',

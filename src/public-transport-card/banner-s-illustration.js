@@ -21,7 +21,7 @@ export function transportIsNight(hass, config) {
 }
 
 export function transportMode(mode) {
-  return mode === 'metro' || mode === 'tram' ? mode : 'bus';
+  return mode === 'train' || mode === 'metro' || mode === 'tram' ? mode : 'bus';
 }
 
 // The bus, front to the right (70 × 26, wheels on the platform), the line on its front display.
@@ -41,12 +41,18 @@ export function transportTrainSvg(mode, color, text, label) {
     [5, 17, 29].map((x) => `<rect class="win" x="${x}" y="-24" width="9" height="9" rx="1.5"/>`).join('') +
     `<g class="wheel"><circle cx="10" cy="-2" r="2.8"/><circle cx="36" cy="-2" r="2.8"/></g>` +
     (mode === 'tram' ? '<path class="pa" d="M20 -28 L26 -34 L20 -38 M15 -38 H27"/>' : '') + '</g>';
+  if (mode === 'train') {
+    return car(0) + '<path class="body" d="M47 -28H72Q82 -28 91 -12L96 -6V-4H47Z"/>' +
+      '<path class="win" d="M74 -25H78L89 -13H80Z"/><rect class="win" x="51" y="-24" width="18" height="9" rx="2"/>' +
+      `<path fill="${color}" d="M47 -11H91L94 -7H47Z"/><g class="wheel"><circle cx="56" cy="-2" r="2.8"/><circle cx="82" cy="-2" r="2.8"/></g>` +
+      `<rect x="2" y="-26" width="14" height="6" rx="1" fill="${color}"/><text class="disc" x="9" y="-21.4" text-anchor="middle" fill="${text}">${label}</text><circle class="lamp" cx="92" cy="-8" r="1.6"/>`;
+  }
   return (mode === 'tram' ? '<g class="panto">' : '<g>') + car(0) + car(1) + '</g>' +
     '<circle class="lamp" cx="91" cy="-18" r="2"/>' +
     `<rect x="2" y="-26" width="12" height="5" rx="1" fill="${color}"/><text class="disc" x="8" y="-22.2" text-anchor="middle" fill="${text}">${label}</text>`;
 }
 
-// mode: bus | metro | tram; state: arriving | waiting | empty; board: the display's countdown; status: ontime | late
+// mode: bus | train | metro | tram; state: arriving | waiting | empty; board: the display's countdown; status: ontime | late
 // | disrupted | none; delay: minutes late (shown on a tag under the display when late).
 export function transportSceneSvg(mode, state, color, text, line, live, board, status, delay) {
   var label = transportEsc(String(line).slice(0, 3));

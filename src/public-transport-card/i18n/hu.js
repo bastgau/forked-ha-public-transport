@@ -35,6 +35,7 @@ export default {
   late_short: '+{n} perc',
   early_short: '−{n} perc',
   mode_bus: 'Busz',
+  mode_train: 'Vonat',
   mode_metro: 'Metró',
   mode_tram: 'Villamos',
   nearby: 'A megálló körül',

@@ -35,6 +35,7 @@ export default {
   late_short: '+{n} λεπ.',
   early_short: '−{n} λεπ.',
   mode_bus: 'Λεωφορείο',
+  mode_train: 'Τρένο',
   mode_metro: 'Μετρό',
   mode_tram: 'Τραμ',
   nearby: 'Γύρω από τη στάση',

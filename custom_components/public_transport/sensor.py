@@ -103,7 +103,7 @@ class LineSensor(PublicTransportEntity, SensorEntity):
             "config_entry_id": self.entry.entry_id,
             "network": self.coordinator.provider.network_name,
             "stop_name": self.stop.name,
-            "mode": self.stop.mode,
+            "mode": line.mode or self.stop.mode,
             "line_id": self.line_id,
             "line": line.short_name,
             "color": line.color,

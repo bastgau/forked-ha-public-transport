@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.0 - 2026-12-16
+
+### Features
+- The banner follows the next departure’s line mode, including trains at mixed stops (#59).
+
 ## 1.9.1 - 2026-12-13
 
 ### Fixes

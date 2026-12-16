@@ -73,7 +73,7 @@ Home Assistant integration for the **next departures at your public transport st
 - **Network logo** on the card's banner, when the integration ships one
 - **One request per network**: every stop of a network is updated at once, so following more stops costs no more of the open data quota
 - `public_transport.refresh` action to update now
-- `custom:public-transport-card` card, **shipped with the integration** and loaded automatically: an **illustrated banner** whose bus, metro or tram drives in when it is close (night picture with the dark theme, day picture with a light theme), the next departure with its **approach bar**, tabs per stop, the following departures with line badges in the official colors and a state pill (approaching, delay, real time or timetable), a countdown that ticks by itself, and collapsible traffic alerts
+- `custom:public-transport-card` card, **shipped with the integration** and loaded automatically: an **illustrated banner** whose bus, train, metro or tram drives in when it is close (night picture with the dark theme, day picture with a light theme), the next departure with its **approach bar**, tabs per stop, the following departures with line badges in the official colors and a state pill (approaching, delay, real time or timetable), a countdown that ticks by itself, and collapsible traffic alerts
 - `custom:public-transport-mini-card` compact card: the banner tells the next departure of all its stops — line, destination, countdown, real time, delay and the timetable time struck through — with its approach bar and a button to open the full card
 - `custom:public-transport-mobility-card` bikes and P+R card, without the departures: the bike station and the car park in the banner, one row per station with its gauge — bikes and free docks, or free spaces
 - Diagnostics download with the API key redacted
@@ -509,7 +509,7 @@ Every option is in the visual editor.
 
 ### Banner
 
-Both cards open on a 90px illustrated banner: the stop's name (full card) or the next departure (mini card) on the sky, a city stop at the right — buildings, the platform, the stop's display with the line and its countdown, and the bus, metro or tram in its line color — over a road or a track that runs under the whole width. The round icon and the stop's display tell the status:
+Both cards open on a 90px illustrated banner: the stop's name (full card) or the next departure (mini card) on the sky, a city stop at the right — buildings, the platform, the stop's display with the line and its countdown, and the bus, train, metro or tram in its line color — over a road or a track that runs under the whole width. The round icon and the stop's display tell the status:
 
 | Status | Icon | Scene |
 |---|---|---|

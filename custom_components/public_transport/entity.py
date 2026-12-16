@@ -64,6 +64,7 @@ class PublicTransportEntity(CoordinatorEntity[NetworkCoordinator]):
         line = self.line(departure.line_id, departure.line)
         return {
             "line_id": departure.line_id,
+            "mode": line.mode or self.stop.mode,
             "line": line.short_name,
             "train_number": departure.train_number,
             "color": line.color,
