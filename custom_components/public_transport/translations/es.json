@@ -99,6 +99,18 @@
           "max_departures": "Número de próximas salidas en los atributos del sensor de la parada, mostradas por la tarjeta.",
           "api_key": "Déjelo vacío para usar la API de datos abiertos sin clave (vaciar el campo elimina la clave).",
           "mobility": "Seguidos con la parada: bicis y anclajes libres, plazas libres. Los más cercanos primero; cada uno tiene un sensor y aparece en la tarjeta."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pausar actualizaciones (opcional)",
+            "data": {
+              "days": "Días completos",
+              "start": "Inicio de la pausa diaria",
+              "end": "Fin de la pausa diaria",
+              "first": "Desde (incluido)",
+              "last": "Hasta (incluido)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Cada estación seguida tiene un sensor: bicicletas y anclajes libres, o plazas libres.",
           "api_key": "Déjelo vacío para usar la API de datos abiertos sin clave (vaciar el campo elimina la clave)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pausar actualizaciones (opcional)",
+            "data": {
+              "days": "Días completos",
+              "start": "Inicio de la pausa diaria",
+              "end": "Fin de la pausa diaria",
+              "first": "Desde (incluido)",
+              "last": "Hasta (incluido)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Elija al menos una línea.",
-      "no_station_selected": "Elija al menos una estación."
+      "no_station_selected": "Elija al menos una estación.",
+      "invalid_pause": "Comprueba ambos extremos de cada intervalo."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Parada",
           "description": "Actualizar solo la red de esta parada (todas las redes si está vacío)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "lunes",
+        "2": "martes",
+        "3": "miércoles",
+        "4": "jueves",
+        "5": "viernes",
+        "6": "sábado",
+        "7": "domingo"
       }
     }
   }

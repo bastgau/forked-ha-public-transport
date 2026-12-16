@@ -99,6 +99,18 @@
           "max_departures": "A közelgő indulások száma a megálló érzékelőjének attribútumaiban, a kártya ezeket mutatja.",
           "api_key": "Hagyja üresen a nyílt adatos API kulcs nélküli használatához (a kiürített mező törli a kulcsot).",
           "mobility": "A megállóval együtt követve: kerékpárok és szabad dokkolók, szabad helyek. A legközelebbiek elöl; mindegyik saját érzékelőt kap és megjelenik a kártyán."
+        },
+        "sections": {
+          "pause": {
+            "name": "Frissítések szüneteltetése (opcionális)",
+            "data": {
+              "days": "Teljes napok",
+              "start": "Napi szünet kezdete",
+              "end": "Napi szünet vége",
+              "first": "Első nap",
+              "last": "Utolsó nap"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Minden követett állomás érzékelőt kap: kerékpárok és szabad dokkolók, vagy szabad helyek.",
           "api_key": "Hagyja üresen a nyílt adatos API kulcs nélküli használatához (a kiürített mező törli a kulcsot)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Frissítések szüneteltetése (opcionális)",
+            "data": {
+              "days": "Teljes napok",
+              "start": "Napi szünet kezdete",
+              "end": "Napi szünet vége",
+              "first": "Első nap",
+              "last": "Utolsó nap"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Válasszon legalább egy vonalat.",
-      "no_station_selected": "Válasszon legalább egy állomást."
+      "no_station_selected": "Válasszon legalább egy állomást.",
+      "invalid_pause": "Ellenőrizze minden időszak kezdetét és végét."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Megálló",
           "description": "Csak ennek a megállónak a hálózatát frissíti (üresen az összeset)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "hétfő",
+        "2": "kedd",
+        "3": "szerda",
+        "4": "csütörtök",
+        "5": "péntek",
+        "6": "szombat",
+        "7": "vasárnap"
       }
     }
   }

@@ -99,6 +99,18 @@
           "max_departures": "Broj narednih polazaka u atributima senzora stanice, koje prikazuje kartica.",
           "api_key": "Ostavite prazno da biste koristili API otvorenih podataka bez ključa (ispražnjeno polje uklanja ključ).",
           "mobility": "Praćeni sa stajalištem: bicikli i slobodna mesta, slobodna parking mesta. Najbliži prvo; svaki ima senzor i prikazuje se na kartici."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pauza ažuriranja (opciono)",
+            "data": {
+              "days": "Celi dani",
+              "start": "Početak dnevne pauze",
+              "end": "Kraj dnevne pauze",
+              "first": "Od (uključivo)",
+              "last": "Do (uključivo)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Svaka praćena stanica ima senzor: bicikli i slobodna mesta za bicikle, ili slobodna parking mesta.",
           "api_key": "Ostavite prazno da biste koristili API otvorenih podataka bez ključa (ispražnjeno polje uklanja ključ)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pauza ažuriranja (opciono)",
+            "data": {
+              "days": "Celi dani",
+              "start": "Početak dnevne pauze",
+              "end": "Kraj dnevne pauze",
+              "first": "Od (uključivo)",
+              "last": "Do (uključivo)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Izaberite bar jednu liniju.",
-      "no_station_selected": "Izaberite bar jednu stanicu."
+      "no_station_selected": "Izaberite bar jednu stanicu.",
+      "invalid_pause": "Proverite početak i kraj svakog perioda."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Stanica",
           "description": "Osveži samo mrežu ove stanice (sve mreže ako je prazno)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "ponedeljak",
+        "2": "utorak",
+        "3": "sreda",
+        "4": "četvrtak",
+        "5": "petak",
+        "6": "subota",
+        "7": "nedelja"
       }
     }
   }

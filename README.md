@@ -71,7 +71,7 @@ Home Assistant integration for the **next departures at your public transport st
 - **Hundreds of networks**: a generic GTFS / GTFS-RT provider searches the national catalogue by city or network name, downloads the timetable once a day and corrects it with the real-time feed
 - **Bike stations and park-and-rides** (STAR): bikes and free docks, free spaces (with the disabled, electric and car-pool ones), a sensor each — followed with a stop (an *Around the stop* strip on the card) or on their own, with no stop
 - **Network logo** on the card's banner, when the integration ships one
-- **One request per network**: every stop of a network is updated at once, so following more stops costs no more of the open data quota
+- **Shared polling per network** — requests are batched where supported. IDFM, TCL and CTS fetch departures per active stop.
 - `public_transport.refresh` action to update now
 - `custom:public-transport-card` card, **shipped with the integration** and loaded automatically: an **illustrated banner** whose bus, train, metro or tram drives in when it is close (night picture with the dark theme, day picture with a light theme), the next departure with its **approach bar**, tabs per stop, the following departures with line badges in the official colors and a state pill (approaching, delay, real time or timetable), a countdown that ticks by itself, and collapsible traffic alerts
 - `custom:public-transport-mini-card` compact card: the banner tells the next departure of all its stops — line, destination, countdown, real time, delay and the timetable time struck through — with its approach bar and a button to open the full card
@@ -378,7 +378,8 @@ Options (**Configure** button):
 | Option | Default | Description |
 |---|---|---|
 | Lines | the lines chosen | Lines followed at this stop; each one has its own sensor |
-| Update interval | 60 s | 30 s to 10 min. All the stops of a network are updated in one request, at the shortest interval of its stops |
+| Update interval | 60 s | 30 s to 10 min. Active entries share the shortest active interval on their network |
+| Pause updates | Off | Whole weekdays, daily start/end times and inclusive dates, per entry |
 | Departures kept | 6 | Coming departures in the stop sensor's attributes, which the card shows |
 | API key | none | Required by IDFM, TCL and CTS; for STAR, it only raises the daily quota of the open data API (free account on data.explore.star.fr) |
 | Bike stations and park-and-rides | none | STAR: the bike-share stations and park-and-rides to follow with the stop, nearest first (within 3 km of the stop, distance shown); each one gets a sensor and shows on the card. They are only fetched while one is followed, with the departures |
@@ -628,7 +629,15 @@ One stop of each network, with its logo, its lines in their official colors and 
 
 ## How it works
 
-Each config entry is one stop. The entries of the same network share one coordinator: it asks the network for the departures of all their stops in a single request (one per mode for STAR, bus and metro being separate datasets), at the shortest update interval among them. Line names and colors are fetched once a day, traffic alerts every 5 minutes.
+Entries on the same network share a coordinator. STAR groups active stops by mode. IDFM, TCL and CTS use one departure request per active stop. Line names and colors are fetched once a day, traffic alerts every 5 minutes.
+
+**Pause updates** (#60). Open the stop or station entry in Settings → Devices & services → Public Transport → Configure. Expand **Pause updates**. Each rule independently suspends polling in Home Assistant local time.
+
+- Select Saturday and Sunday to skip weekends.
+- Enter 09:00 and 17:00 for a daily break, or 22:00 and 06:00 for an overnight break. The end time resumes polling.
+- Select both dates to skip a holiday, including the first and last day. Clear both ends to remove a range.
+
+All cards using the same entry share the pause. The refresh action respects it too. Existing cached departures expire as usual. Active entries can still update shared data. With every entry paused, the coordinator checks the clock locally once a minute without polling the provider. Updates resume on the next polling cycle. Opening configuration forms can still query the network.
 
 When an update fails (quota reached, timeout, server error), the sensors keep the last departures — without those already gone — and flag them with their `stale` (`true`) and `last_error` attributes; the card says the network is unreachable. Only a failed first update leaves the stop to be set up again later.
 

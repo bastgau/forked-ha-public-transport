@@ -99,6 +99,18 @@
           "max_departures": "Nombre de prochains départs dans les attributs du capteur de l'arrêt, affichés par la carte.",
           "api_key": "Laissez vide pour utiliser l'API open data sans clé (vider le champ retire la clé).",
           "mobility": "Suivis avec l’arrêt : vélos et places libres, places de parking libres. Les plus proches d’abord ; chacun a un capteur et s’affiche sur la carte."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pause des mises à jour (facultatif)",
+            "data": {
+              "days": "Jours entiers",
+              "start": "Début de la pause quotidienne",
+              "end": "Fin de la pause quotidienne",
+              "first": "Du (inclus)",
+              "last": "Au (inclus)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Chaque station suivie a un capteur : vélos et bornes libres, ou places libres.",
           "api_key": "Laissez vide pour utiliser l'API open data sans clé (vider le champ retire la clé)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pause des mises à jour (facultatif)",
+            "data": {
+              "days": "Jours entiers",
+              "start": "Début de la pause quotidienne",
+              "end": "Fin de la pause quotidienne",
+              "first": "Du (inclus)",
+              "last": "Au (inclus)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Choisissez au moins une ligne.",
-      "no_station_selected": "Choisissez au moins une station."
+      "no_station_selected": "Choisissez au moins une station.",
+      "invalid_pause": "Vérifiez les deux bornes de chaque plage horaire ou période de dates."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Arrêt",
           "description": "Actualiser uniquement le réseau de cet arrêt (tous les réseaux si vide)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "lundi",
+        "2": "mardi",
+        "3": "mercredi",
+        "4": "jeudi",
+        "5": "vendredi",
+        "6": "samedi",
+        "7": "dimanche"
       }
     }
   }

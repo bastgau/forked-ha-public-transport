@@ -299,3 +299,39 @@ async def test_one_key_serves_the_whole_network(hass, aioclient_mock) -> None:
     await setup(hass, aioclient_mock, first, second)
     assert second.runtime_data is first.runtime_data
     assert first.runtime_data.provider.api_key == "secret"
+
+
+async def test_pause_polling(hass, aioclient_mock):
+    rules = {"days": list("1234567")}
+    entry = make_entry(hass, pause=rules)
+    await setup(hass, aioclient_mock, entry)
+    coordinator = entry.runtime_data
+    await coordinator.async_refresh()
+    assert not data.calls_to(aioclient_mock, data.PASSAGES_BUS)
+    assert not data.calls_to(aioclient_mock, data.LINES_BUS)
+    coordinator.set_pause(entry.entry_id, {})
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=61))
+    await hass.async_block_till_done()
+    assert len(data.calls_to(aioclient_mock, data.PASSAGES_BUS)) == 1
+
+
+async def test_pause_shared_network(hass, aioclient_mock):
+    first = make_entry(hass, scan_interval=90)
+    second = make_entry(hass, stop_id="1301", scan_interval=30, pause={"days": list("1234567")})
+    await setup(hass, aioclient_mock, first, second)
+    assert first.runtime_data.update_interval == timedelta(seconds=90)
+    calls = data.calls_to(aioclient_mock, data.PASSAGES_BUS)
+    assert len(calls) == 1
+    assert "1301" not in calls[0][1].query["where"]
+
+
+def test_local_pause_ranges():
+    from datetime import datetime
+
+    from custom_components.public_transport.coordinator import paused
+
+    rules = {"start": "22:00", "end": "06:00", "days": ["6", "7"], "first": "2026-12-21", "last": "2026-12-22"}
+    for stamp in ("18 22:00", "18 05:59", "19 12:00", "20 14:00", "21 14:00", "22 12:00"):
+        assert paused(rules, datetime.fromisoformat("2026-12-" + stamp))
+    assert not paused(rules, datetime.fromisoformat("2026-12-23 06:00"))
+    assert not paused(rules, datetime.fromisoformat("2026-12-18 21:59"))

@@ -99,6 +99,18 @@
           "max_departures": "Anzahl kommender Abfahrten in den Attributen des Haltestellensensors, von der Karte angezeigt.",
           "api_key": "Leer lassen, um die Open-Data-API ohne Schlüssel zu nutzen (ein geleertes Feld entfernt den Schlüssel).",
           "mobility": "Mit der Haltestelle verfolgt: Räder und freie Stellplätze, freie Parkplätze. Die nächsten zuerst; jede erhält einen Sensor und erscheint auf der Karte."
+        },
+        "sections": {
+          "pause": {
+            "name": "Aktualisierungen pausieren (optional)",
+            "data": {
+              "days": "Ganze Tage",
+              "start": "Tägliche Pause ab",
+              "end": "Tägliche Pause bis",
+              "first": "Von (einschließlich)",
+              "last": "Bis (einschließlich)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Jede verfolgte Station erhält einen Sensor: Fahrräder und freie Stellplätze oder freie Plätze.",
           "api_key": "Leer lassen, um die Open-Data-API ohne Schlüssel zu nutzen (ein geleertes Feld entfernt den Schlüssel)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Aktualisierungen pausieren (optional)",
+            "data": {
+              "days": "Ganze Tage",
+              "start": "Tägliche Pause ab",
+              "end": "Tägliche Pause bis",
+              "first": "Von (einschließlich)",
+              "last": "Bis (einschließlich)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Wählen Sie mindestens eine Linie.",
-      "no_station_selected": "Wählen Sie mindestens eine Station."
+      "no_station_selected": "Wählen Sie mindestens eine Station.",
+      "invalid_pause": "Beide Grenzen jedes Zeitraums prüfen."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Haltestelle",
           "description": "Nur das Netz dieser Haltestelle aktualisieren (alle Netze, wenn leer)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "Montag",
+        "2": "Dienstag",
+        "3": "Mittwoch",
+        "4": "Donnerstag",
+        "5": "Freitag",
+        "6": "Samstag",
+        "7": "Sonntag"
       }
     }
   }

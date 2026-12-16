@@ -99,6 +99,18 @@
           "max_departures": "Antal kommande avgångar i hållplatssensorns attribut, som visas av kortet.",
           "api_key": "Lämna tomt för att använda API:et för öppna data utan nyckel (ett tömt fält tar bort nyckeln).",
           "mobility": "Följs med hållplatsen: cyklar och lediga platser, lediga parkeringsplatser. Närmaste först; var och en får en sensor och visas på kortet."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pausa uppdateringar (valfritt)",
+            "data": {
+              "days": "Hela dagar",
+              "start": "Daglig paus från",
+              "end": "Daglig paus till",
+              "first": "Från och med",
+              "last": "Till och med"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Varje följd station får en sensor: cyklar och lediga ställ, eller lediga platser.",
           "api_key": "Lämna tomt för att använda API:et för öppna data utan nyckel (ett tömt fält tar bort nyckeln)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pausa uppdateringar (valfritt)",
+            "data": {
+              "days": "Hela dagar",
+              "start": "Daglig paus från",
+              "end": "Daglig paus till",
+              "first": "Från och med",
+              "last": "Till och med"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Välj minst en linje.",
-      "no_station_selected": "Välj minst en station."
+      "no_station_selected": "Välj minst en station.",
+      "invalid_pause": "Kontrollera båda gränserna för varje intervall."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Hållplats",
           "description": "Uppdatera bara nätverket för denna hållplats (alla nätverk om tomt)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "måndag",
+        "2": "tisdag",
+        "3": "onsdag",
+        "4": "torsdag",
+        "5": "fredag",
+        "6": "lördag",
+        "7": "söndag"
       }
     }
   }

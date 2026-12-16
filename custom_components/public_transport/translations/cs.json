@@ -99,6 +99,18 @@
           "max_departures": "Počet nejbližších odjezdů v atributech senzoru zastávky, které zobrazuje karta.",
           "api_key": "Ponechte prázdné pro použití API otevřených dat bez klíče (vyprázdněné pole klíč odstraní).",
           "mobility": "Sledované se zastávkou: kola a volné stojany, volná místa. Nejbližší nejdříve; každé má senzor a zobrazí se na kartě."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pozastavit aktualizace (volitelné)",
+            "data": {
+              "days": "Celé dny",
+              "start": "Začátek denní pauzy",
+              "end": "Konec denní pauzy",
+              "first": "Od (včetně)",
+              "last": "Do (včetně)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Každá sledovaná stanice má senzor: kola a volné stojany, nebo volná místa.",
           "api_key": "Ponechte prázdné pro použití API otevřených dat bez klíče (vyprázdněné pole klíč odstraní)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pozastavit aktualizace (volitelné)",
+            "data": {
+              "days": "Celé dny",
+              "start": "Začátek denní pauzy",
+              "end": "Konec denní pauzy",
+              "first": "Od (včetně)",
+              "last": "Do (včetně)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Vyberte alespoň jednu linku.",
-      "no_station_selected": "Vyberte alespoň jednu stanici."
+      "no_station_selected": "Vyberte alespoň jednu stanici.",
+      "invalid_pause": "Zkontrolujte obě hranice každého intervalu."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Zastávka",
           "description": "Obnovit jen síť této zastávky (všechny sítě, je-li prázdné)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "pondělí",
+        "2": "úterý",
+        "3": "středa",
+        "4": "čtvrtek",
+        "5": "pátek",
+        "6": "sobota",
+        "7": "neděle"
       }
     }
   }

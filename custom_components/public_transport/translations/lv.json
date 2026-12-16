@@ -99,6 +99,18 @@
           "max_departures": "Tuvāko atiešanas laiku skaits pieturas sensora atribūtos, ko rāda kartīte.",
           "api_key": "Atstājiet tukšu, lai izmantotu atvērto datu API bez atslēgas (iztukšots lauks noņem atslēgu).",
           "mobility": "Sekotas kopā ar pieturu: velosipēdi un brīvās vietas, brīvās stāvvietas. Vistuvākās vispirms; katrai ir sensors, un tā redzama kartītē."
+        },
+        "sections": {
+          "pause": {
+            "name": "Apturēt atjaunināšanu (neobligāti)",
+            "data": {
+              "days": "Pilnas dienas",
+              "start": "Ikdienas pauzes sākums",
+              "end": "Ikdienas pauzes beigas",
+              "first": "No (ieskaitot)",
+              "last": "Līdz (ieskaitot)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Katrai sekotajai stacijai ir sensors: velosipēdi un brīvās vietas novietnē vai brīvās stāvvietas.",
           "api_key": "Atstājiet tukšu, lai izmantotu atvērto datu API bez atslēgas (iztukšots lauks noņem atslēgu)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Apturēt atjaunināšanu (neobligāti)",
+            "data": {
+              "days": "Pilnas dienas",
+              "start": "Ikdienas pauzes sākums",
+              "end": "Ikdienas pauzes beigas",
+              "first": "No (ieskaitot)",
+              "last": "Līdz (ieskaitot)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Izvēlieties vismaz vienu maršrutu.",
-      "no_station_selected": "Izvēlieties vismaz vienu staciju."
+      "no_station_selected": "Izvēlieties vismaz vienu staciju.",
+      "invalid_pause": "Pārbaudiet katra intervāla sākumu un beigas."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Pietura",
           "description": "Atsvaidzināt tikai šīs pieturas tīklu (visus tīklus, ja tukšs)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "Pirmdiena",
+        "2": "Otrdiena",
+        "3": "Trešdiena",
+        "4": "Ceturtdiena",
+        "5": "Piektdiena",
+        "6": "Sestdiena",
+        "7": "Svētdiena"
       }
     }
   }

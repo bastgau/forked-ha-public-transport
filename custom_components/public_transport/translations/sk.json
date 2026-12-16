@@ -99,6 +99,18 @@
           "max_departures": "Počet najbližších odchodov v atribútoch snímača zastávky, ktoré zobrazuje karta.",
           "api_key": "Nechajte prázdne na použitie API otvorených dát bez kľúča (vyprázdnené pole kľúč odstráni).",
           "mobility": "Sledované so zastávkou: bicykle a voľné stojany, voľné miesta. Najbližšie najprv; každé má senzor a zobrazí sa na karte."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pozastaviť aktualizácie (voliteľné)",
+            "data": {
+              "days": "Celé dni",
+              "start": "Začiatok dennej prestávky",
+              "end": "Koniec dennej prestávky",
+              "first": "Od (vrátane)",
+              "last": "Do (vrátane)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Každá sledovaná stanica má senzor: bicykle a voľné stojany, alebo voľné miesta.",
           "api_key": "Nechajte prázdne na použitie API otvorených dát bez kľúča (vyprázdnené pole kľúč odstráni)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pozastaviť aktualizácie (voliteľné)",
+            "data": {
+              "days": "Celé dni",
+              "start": "Začiatok dennej prestávky",
+              "end": "Koniec dennej prestávky",
+              "first": "Od (vrátane)",
+              "last": "Do (vrátane)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Vyberte aspoň jednu linku.",
-      "no_station_selected": "Vyberte aspoň jednu stanicu."
+      "no_station_selected": "Vyberte aspoň jednu stanicu.",
+      "invalid_pause": "Skontrolujte obe hranice každého intervalu."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Zastávka",
           "description": "Obnoviť len sieť tejto zastávky (všetky siete, ak je prázdne)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "pondelok",
+        "2": "utorok",
+        "3": "streda",
+        "4": "štvrtok",
+        "5": "piatok",
+        "6": "sobota",
+        "7": "nedeľa"
       }
     }
   }

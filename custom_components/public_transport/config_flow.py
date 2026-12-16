@@ -10,8 +10,10 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_API_KEY
 from homeassistant.core import callback
+from homeassistant.data_entry_flow import section
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    DateSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -22,6 +24,7 @@ from homeassistant.helpers.selector import (
     TextSelector,
     TextSelectorConfig,
     TextSelectorType,
+    TimeSelector,
 )
 from homeassistant.util.location import distance as geo_distance
 
@@ -34,6 +37,7 @@ from .const import (
     CONF_MOBILITY_NAMES,
     CONF_MODE,
     CONF_NETWORK,
+    CONF_PAUSE,
     CONF_PROVIDER,
     CONF_QUERY,
     CONF_SCAN_INTERVAL,
@@ -389,6 +393,40 @@ class PublicTransportConfigFlow(ConfigFlow, domain=DOMAIN):
         return PublicTransportOptionsFlow()
 
 
+def _pause_schema(schema, entry):
+    current = entry.options.get(CONF_PAUSE, {})
+    fields = {
+        "days": SelectSelector(
+            SelectSelectorConfig(options=list("1234567"), multiple=True, translation_key="weekdays")
+        ),
+        "start": TimeSelector(),
+        "end": TimeSelector(),
+        "first": DateSelector(),
+        "last": DateSelector(),
+    }
+    form = vol.Schema(
+        {
+            vol.Optional(key, description={"suggested_value": current[key]} if key in current else {}): selector
+            for key, selector in fields.items()
+        }
+    )
+    return schema.extend({vol.Optional(CONF_PAUSE): section(form, {"collapsed": True})})
+
+
+def _pause_options(values, errors):
+    pause = {k: v for k, v in (values.get(CONF_PAUSE) or {}).items() if v}
+    start, end = pause.get("start"), pause.get("end")
+    first, last = pause.get("first"), pause.get("last")
+    if (
+        bool(start) != bool(end)
+        or (start and start[:5] == end[:5])
+        or bool(first) != bool(last)
+        or (first and last < first)
+    ):
+        errors["base"] = "invalid_pause"
+    return {CONF_PAUSE: pause} if pause else {}
+
+
 class PublicTransportOptionsFlow(OptionsFlow):
     """Lines followed, polling interval, departures kept and the network's API key."""
 
@@ -402,10 +440,12 @@ class PublicTransportOptionsFlow(OptionsFlow):
         followed = list(entry.options.get(CONF_MOBILITY, []))
         stations = await self._stations(entry, followed)
         if user_input is not None:
+            pause = _pause_options(user_input, errors)
             if not user_input.get(CONF_LINES):
                 errors[CONF_LINES] = "no_line_selected"
-            else:
+            elif not errors:
                 options = {
+                    **pause,
                     CONF_LINES: list(user_input[CONF_LINES]),
                     CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL]),
                     CONF_MAX_DEPARTURES: int(user_input[CONF_MAX_DEPARTURES]),
@@ -442,7 +482,7 @@ class PublicTransportOptionsFlow(OptionsFlow):
         )
         if stations:
             schema = schema.extend({vol.Optional(CONF_MOBILITY, default=followed): _stations_selector(stations)})
-        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
+        return self.async_show_form(step_id="init", data_schema=_pause_schema(schema, entry), errors=errors)
 
     async def async_step_stations(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """An entry of stations alone: the stations followed and the update interval."""
@@ -459,12 +499,14 @@ class PublicTransportOptionsFlow(OptionsFlow):
                 found = []
         stations = _all_stations(found, followed, names)
         if user_input is not None:
+            pause = _pause_options(user_input, errors)
             picked = [key for key in user_input.get(CONF_MOBILITY) or [] if key in stations]
             if not picked:
                 errors[CONF_MOBILITY] = "no_station_selected"
-            else:
+            elif not errors:
                 return self.async_create_entry(
                     data={
+                        **pause,
                         CONF_MOBILITY: picked,
                         CONF_MOBILITY_NAMES: {key: stations[key][0] for key in picked},
                         CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL]),
@@ -484,7 +526,7 @@ class PublicTransportOptionsFlow(OptionsFlow):
                 ): PASSWORD,
             }
         )
-        return self.async_show_form(step_id="stations", data_schema=schema, errors=errors)
+        return self.async_show_form(step_id="stations", data_schema=_pause_schema(schema, entry), errors=errors)
 
     async def _stations(self, entry: ConfigEntry, followed: list[str]) -> dict[str, tuple[str, str]]:
         """Bike-share stations and park-and-rides to follow with the stop: (name, label) by key, nearest first within

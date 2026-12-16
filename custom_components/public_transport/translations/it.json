@@ -99,6 +99,18 @@
           "max_departures": "Numero di prossime partenze negli attributi del sensore della fermata, mostrate dalla scheda.",
           "api_key": "Lascia vuoto per usare l'API open data senza chiave (svuotare il campo rimuove la chiave).",
           "mobility": "Seguiti con la fermata: bici e stalli liberi, posti liberi. I più vicini per primi; ognuno ha un sensore e compare sulla scheda."
+        },
+        "sections": {
+          "pause": {
+            "name": "Sospendi aggiornamenti (facoltativo)",
+            "data": {
+              "days": "Giorni interi",
+              "start": "Inizio pausa giornaliera",
+              "end": "Fine pausa giornaliera",
+              "first": "Dal (incluso)",
+              "last": "Al (incluso)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Ogni stazione seguita ha un sensore: bici e stalli liberi, oppure posti liberi.",
           "api_key": "Lascia vuoto per usare l'API open data senza chiave (svuotare il campo rimuove la chiave)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Sospendi aggiornamenti (facoltativo)",
+            "data": {
+              "days": "Giorni interi",
+              "start": "Inizio pausa giornaliera",
+              "end": "Fine pausa giornaliera",
+              "first": "Dal (incluso)",
+              "last": "Al (incluso)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Scegli almeno una linea.",
-      "no_station_selected": "Scegli almeno una stazione."
+      "no_station_selected": "Scegli almeno una stazione.",
+      "invalid_pause": "Verifica gli estremi di ogni intervallo."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Fermata",
           "description": "Aggiorna solo la rete di questa fermata (tutte le reti se vuoto)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "lunedì",
+        "2": "martedì",
+        "3": "mercoledì",
+        "4": "giovedì",
+        "5": "venerdì",
+        "6": "sabato",
+        "7": "domenica"
       }
     }
   }

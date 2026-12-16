@@ -99,6 +99,18 @@
           "max_departures": "Število prihodnjih odhodov v atributih senzorja postajališča, ki jih prikazuje kartica.",
           "api_key": "Pustite prazno za uporabo API-ja odprtih podatkov brez ključa (izpraznjeno polje odstrani ključ).",
           "mobility": "Spremljano s postajališčem: kolesa in prosta stojala, prosta mesta. Najbližja najprej; vsako ima senzor in je prikazano na kartici."
+        },
+        "sections": {
+          "pause": {
+            "name": "Premor posodobitev (izbirno)",
+            "data": {
+              "days": "Celi dnevi",
+              "start": "Začetek dnevnega premora",
+              "end": "Konec dnevnega premora",
+              "first": "Od (vključno)",
+              "last": "Do (vključno)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Vsaka spremljana postaja dobi senzor: kolesa in prosta stojala ali prosta mesta.",
           "api_key": "Pustite prazno za uporabo API-ja odprtih podatkov brez ključa (izpraznjeno polje odstrani ključ)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Premor posodobitev (izbirno)",
+            "data": {
+              "days": "Celi dnevi",
+              "start": "Začetek dnevnega premora",
+              "end": "Konec dnevnega premora",
+              "first": "Od (vključno)",
+              "last": "Do (vključno)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Izberite vsaj eno linijo.",
-      "no_station_selected": "Izberite vsaj eno postajo."
+      "no_station_selected": "Izberite vsaj eno postajo.",
+      "invalid_pause": "Preverite začetek in konec vsakega obdobja."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Postajališče",
           "description": "Osveži samo omrežje tega postajališča (vsa omrežja, če je prazno)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "ponedeljek",
+        "2": "torek",
+        "3": "sreda",
+        "4": "četrtek",
+        "5": "petek",
+        "6": "sobota",
+        "7": "nedelja"
       }
     }
   }

@@ -16,6 +16,7 @@ CONF_NETWORK: Final = "network"
 CONF_LINES: Final = "lines"
 CONF_QUERY: Final = "query"
 CONF_STOP: Final = "stop"
+CONF_PAUSE: Final = "pause"
 CONF_SCAN_INTERVAL: Final = "scan_interval"
 CONF_MAX_DEPARTURES: Final = "max_departures"
 # Bike-share stations and park-and-rides followed with the stop (keys "bike:<id>" / "park:<id>"), on networks that

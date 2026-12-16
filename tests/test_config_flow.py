@@ -154,3 +154,16 @@ async def test_options_flow_without_network(hass, aioclient_mock) -> None:
     result = await hass.config_entries.options.async_init(entry.entry_id)
     values = [o["value"] for o in result["data_schema"].schema["lines"].config["options"]]
     assert values == ["0004", "0011", "1001"]
+
+
+async def test_pause_options(hass, aioclient_mock):
+    entry = make_entry(hass)
+    await setup(hass, aioclient_mock, entry)
+    flow = await hass.config_entries.options.async_init(entry.entry_id)
+    values = {"lines": ["0004"], "scan_interval": 60, "max_departures": 4}
+    for invalid in ({"start": "09:00:00"}, {"first": "2026-12-25", "last": "2026-12-20"}):
+        result = await hass.config_entries.options.async_configure(flow["flow_id"], {**values, "pause": invalid})
+        assert result["errors"]["base"] == "invalid_pause"
+    pause = {"days": ["6", "7"], "start": "09:00:00", "end": "17:00:00"}
+    await hass.config_entries.options.async_configure(flow["flow_id"], {**values, "pause": pause})
+    assert entry.options["pause"] == pause

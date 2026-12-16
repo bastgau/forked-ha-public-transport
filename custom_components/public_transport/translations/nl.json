@@ -99,6 +99,18 @@
           "max_departures": "Aantal komende vertrekken in de attributen van de haltesensor, getoond door de kaart.",
           "api_key": "Laat leeg om de open-data-API zonder sleutel te gebruiken (een leeggemaakt veld verwijdert de sleutel).",
           "mobility": "Gevolgd met de halte: fietsen en vrije plaatsen, vrije parkeerplaatsen. Dichtstbijzijnde eerst; elk krijgt een sensor en staat op de kaart."
+        },
+        "sections": {
+          "pause": {
+            "name": "Updates pauzeren (optioneel)",
+            "data": {
+              "days": "Hele dagen",
+              "start": "Begin dagelijkse pauze",
+              "end": "Einde dagelijkse pauze",
+              "first": "Vanaf (inclusief)",
+              "last": "Tot en met"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Elk gevolgd station krijgt een sensor: fietsen en vrije docks, of vrije plaatsen.",
           "api_key": "Laat leeg om de open-data-API zonder sleutel te gebruiken (een leeggemaakt veld verwijdert de sleutel)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Updates pauzeren (optioneel)",
+            "data": {
+              "days": "Hele dagen",
+              "start": "Begin dagelijkse pauze",
+              "end": "Einde dagelijkse pauze",
+              "first": "Vanaf (inclusief)",
+              "last": "Tot en met"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Kies ten minste één lijn.",
-      "no_station_selected": "Kies minstens één station."
+      "no_station_selected": "Kies minstens één station.",
+      "invalid_pause": "Controleer het begin en einde van elke periode."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Halte",
           "description": "Alleen het netwerk van deze halte vernieuwen (alle netwerken als leeg)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "maandag",
+        "2": "dinsdag",
+        "3": "woensdag",
+        "4": "donderdag",
+        "5": "vrijdag",
+        "6": "zaterdag",
+        "7": "zondag"
       }
     }
   }

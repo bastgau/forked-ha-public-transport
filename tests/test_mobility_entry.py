@@ -211,6 +211,8 @@ def test_no_endless_station_fetch_for_a_network_without_any() -> None:
     coordinator = object.__new__(NetworkCoordinator)
     coordinator.data = {}
     coordinator.stops = {}
+    coordinator._intervals = {"e": 60}  # noqa: SLF001
+    coordinator._pauses = {}  # noqa: SLF001
     coordinator._mobility_wanted = {"e": ["park:X"]}  # noqa: SLF001
     coordinator.provider = type("P", (), {"has_mobility": True})()
     coordinator.mobility = {}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.0 - 2026-12-17
+
+### Features
+- Pause polling per stop or station on selected weekdays, during a daily time range or between two dates (#60).
+
 ## 1.10.0 - 2026-12-16
 
 ### Features

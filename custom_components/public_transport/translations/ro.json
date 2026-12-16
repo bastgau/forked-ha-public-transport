@@ -99,6 +99,18 @@
           "max_departures": "Numărul de plecări următoare din atributele senzorului stației, afișate de card.",
           "api_key": "Lăsați gol pentru a folosi API-ul de date deschise fără cheie (golirea câmpului elimină cheia).",
           "mobility": "Urmărite cu stația: biciclete și locuri libere, locuri de parcare libere. Cele mai apropiate primele; fiecare are un senzor și apare pe card."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pauză actualizări (opțional)",
+            "data": {
+              "days": "Zile întregi",
+              "start": "Începutul pauzei zilnice",
+              "end": "Sfârșitul pauzei zilnice",
+              "first": "De la (inclusiv)",
+              "last": "Până la (inclusiv)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Fiecare stație urmărită are un senzor: biciclete și docuri libere, sau locuri libere.",
           "api_key": "Lăsați gol pentru a folosi API-ul de date deschise fără cheie (golirea câmpului elimină cheia)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pauză actualizări (opțional)",
+            "data": {
+              "days": "Zile întregi",
+              "start": "Începutul pauzei zilnice",
+              "end": "Sfârșitul pauzei zilnice",
+              "first": "De la (inclusiv)",
+              "last": "Până la (inclusiv)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Alegeți cel puțin o linie.",
-      "no_station_selected": "Alegeți cel puțin o stație."
+      "no_station_selected": "Alegeți cel puțin o stație.",
+      "invalid_pause": "Verificați ambele limite ale fiecărui interval."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Stație",
           "description": "Reîmprospătează doar rețeaua acestei stații (toate rețelele dacă e gol)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "luni",
+        "2": "marți",
+        "3": "miercuri",
+        "4": "joi",
+        "5": "vineri",
+        "6": "sâmbătă",
+        "7": "duminică"
       }
     }
   }

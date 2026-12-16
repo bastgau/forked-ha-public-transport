@@ -99,6 +99,18 @@
           "max_departures": "Número de próximas partidas nos atributos do sensor da paragem, mostradas pelo cartão.",
           "api_key": "Deixe vazio para usar a API de dados abertos sem chave (esvaziar o campo remove a chave).",
           "mobility": "Seguidos com a paragem: bicicletas e docas livres, lugares livres. Os mais próximos primeiro; cada um tem um sensor e aparece no cartão."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pausar atualizações (opcional)",
+            "data": {
+              "days": "Dias inteiros",
+              "start": "Início da pausa diária",
+              "end": "Fim da pausa diária",
+              "first": "De (inclusive)",
+              "last": "Até (inclusive)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Cada estação seguida tem um sensor: bicicletas e docas livres, ou lugares livres.",
           "api_key": "Deixe vazio para usar a API de dados abertos sem chave (esvaziar o campo remove a chave)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pausar atualizações (opcional)",
+            "data": {
+              "days": "Dias inteiros",
+              "start": "Início da pausa diária",
+              "end": "Fim da pausa diária",
+              "first": "De (inclusive)",
+              "last": "Até (inclusive)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Escolha pelo menos uma linha.",
-      "no_station_selected": "Escolha pelo menos uma estação."
+      "no_station_selected": "Escolha pelo menos uma estação.",
+      "invalid_pause": "Verifique o início e o fim de cada intervalo."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Paragem",
           "description": "Atualizar só a rede desta paragem (todas as redes se vazio)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "segunda-feira",
+        "2": "terça-feira",
+        "3": "quarta-feira",
+        "4": "quinta-feira",
+        "5": "sexta-feira",
+        "6": "sábado",
+        "7": "domingo"
       }
     }
   }

@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from datetime import datetime, timedelta
+from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
@@ -27,6 +28,19 @@ _LOGGER = logging.getLogger(__name__)
 type PublicTransportConfigEntry = ConfigEntry[NetworkCoordinator]
 
 
+def paused(rules: dict[str, Any], now: datetime) -> bool:
+    """Independent whole weekdays, inclusive local dates and a half-open daily time range."""
+    if str(now.isoweekday()) in rules.get("days", ()):
+        return True
+    if rules.get("first") and rules["first"] <= now.date().isoformat() <= rules["last"]:
+        return True
+    if not rules.get("start"):
+        return False
+    start, end = rules["start"][:5], rules["end"][:5]
+    clock = now.strftime("%H:%M")
+    return start <= clock < end if start < end else clock >= start or clock < end
+
+
 class NetworkCoordinator(DataUpdateCoordinator[dict[str, list[Departure]]]):
     """Departures by stop key for the stops of every config entry of one network, plus its lines and alerts.
 
@@ -45,6 +59,7 @@ class NetworkCoordinator(DataUpdateCoordinator[dict[str, list[Departure]]]):
         )
         self.provider = provider
         self.stops: dict[str, Stop] = {}
+        self._pauses: dict[str, dict[str, Any]] = {}
         self._intervals: dict[str, int] = {}
         self.lines: dict[str, Line] = {}
         self.alerts: list[Alert] = []
@@ -82,6 +97,7 @@ class NetworkCoordinator(DataUpdateCoordinator[dict[str, list[Departure]]]):
     def remove_stop(self, entry_id: str) -> bool:
         """Forget an entry's stop (or stations); True when no entry is left (the coordinator can go)."""
         self.stops.pop(entry_id, None)
+        self._pauses.pop(entry_id, None)
         self._intervals.pop(entry_id, None)
         self._mobility_wanted.pop(entry_id, None)
         self._apply_interval()
@@ -94,10 +110,17 @@ class NetworkCoordinator(DataUpdateCoordinator[dict[str, list[Departure]]]):
 
     def missing_stops(self) -> bool:
         """Whether a followed stop has no departures fetched yet (or nothing was fetched at all)."""
-        if self.data is None or any(stop.key not in self.data for stop in self.stops.values()):
+        active = self._active()
+        if not active:
+            return False
+        if self.data is None or any(stop.key not in self.data for key, stop in self.stops.items() if key in active):
             return True
         # Stations followed since the last update (an entry of stations alone joining the network): fetched now too.
-        return bool(self._mobility_wanted) and self.provider.has_mobility and not self.mobility_fetched
+        return (
+            bool(active.intersection(self._mobility_wanted))
+            and self.provider.has_mobility
+            and not self.mobility_fetched
+        )
 
     @callback
     def async_fetch_new_stops(self) -> None:
@@ -120,9 +143,16 @@ class NetworkCoordinator(DataUpdateCoordinator[dict[str, list[Departure]]]):
             self._fill.cancel()
         await super().async_shutdown()
 
+    def set_pause(self, entry_id: str, rules: dict[str, Any]) -> None:
+        self._pauses[entry_id] = rules
+        self._apply_interval()
+
+    def _active(self) -> set[str]:
+        now = dt_util.now()
+        return {key for key in self._intervals if not paused(self._pauses.get(key, {}), now)}
+
     def _apply_interval(self) -> None:
-        # The most demanding entry sets the pace for the whole network.
-        seconds = min(self._intervals.values(), default=DEFAULT_SCAN_INTERVAL)
+        seconds = min((self._intervals[key] for key in self._active()), default=DEFAULT_SCAN_INTERVAL)
         self.update_interval = timedelta(seconds=max(MIN_SCAN_INTERVAL, seconds))
 
     async def _async_update_data(self) -> dict[str, list[Departure]]:
@@ -130,10 +160,16 @@ class NetworkCoordinator(DataUpdateCoordinator[dict[str, list[Departure]]]):
             return await self._async_update_locked()
 
     async def _async_update_locked(self) -> dict[str, list[Departure]]:
-        stops = list({stop.key: stop for stop in self.stops.values()}.values())
+        active = self._active()
+        self._apply_interval()
+        if not active:
+            self.last_error = None
+            return self._fresh(self.data or {})
+        stops = list({stop.key: stop for key, stop in self.stops.items() if key in active}.values())
+        kept = {stop.key: (self.data or {}).get(stop.key, []) for key, stop in self.stops.items() if key not in active}
         self.provider.follow(stops)
         try:
-            await self._async_refresh_static(bool(stops))
+            await self._async_refresh_static(bool(stops), bool(active.intersection(self._mobility_wanted)))
             # An entry of stations alone asks for no departures.
             departures = await self.provider.departures(stops) if stops else {}
         except ProviderError as err:
@@ -144,9 +180,9 @@ class NetworkCoordinator(DataUpdateCoordinator[dict[str, list[Departure]]]):
             self.last_error = err
             return self._fresh(self.data)
         self.last_error = None
-        return self._fresh(departures)
+        return self._fresh(kept | departures)
 
-    async def _async_refresh_static(self, stops: bool = True) -> None:
+    async def _async_refresh_static(self, stops: bool, mobility: bool) -> None:
         """Line colors once a day and alerts every few minutes (only with a stop); a failure keeps the previous ones."""
         now = dt_util.utcnow()
         if not stops:
@@ -166,7 +202,7 @@ class NetworkCoordinator(DataUpdateCoordinator[dict[str, list[Departure]]]):
             except ProviderError as err:
                 _LOGGER.debug("Could not refresh the %s alerts: %s", self.provider.network_name, err)
         # Bikes and free spaces move as fast as the departures: fetched at every update, only while followed.
-        if self._mobility_wanted and self.provider.has_mobility:
+        if mobility and self.provider.has_mobility:
             try:
                 self.mobility = {m.key: m for m in await self.provider.mobility()}
                 self.mobility_fetched = True

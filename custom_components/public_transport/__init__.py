@@ -27,6 +27,7 @@ from .const import (
     CONF_MOBILITY,
     CONF_MODE,
     CONF_NETWORK,
+    CONF_PAUSE,
     CONF_PROVIDER,
     CONF_SCAN_INTERVAL,
     CONF_STOP_CITY,
@@ -217,6 +218,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PublicTransportConfigEnt
         coordinator.add_mobility(entry.entry_id, interval, mobility)
     else:
         coordinator.add_stop(entry.entry_id, entry_stop(entry), interval, mobility)
+    coordinator.set_pause(entry.entry_id, entry.options.get(CONF_PAUSE, {}))
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     # The first entry of a network, or a stop the last update did not ask for: fetch it in the background, once

@@ -99,6 +99,18 @@
           "max_departures": "Number of coming departures in the stop sensor's attributes, shown by the card.",
           "api_key": "Leave empty to use the open data API without a key (an emptied field removes the key).",
           "mobility": "Followed with the stop: bikes and free docks, free spaces. Nearest first; each one gets a sensor and shows on the card."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pause updates (optional)",
+            "data": {
+              "days": "Whole days",
+              "start": "Daily pause starts",
+              "end": "Daily pause ends",
+              "first": "From (inclusive)",
+              "last": "Through (inclusive)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Each station followed gets a sensor: bikes and free docks, or free spaces.",
           "api_key": "Leave empty to use the open data API without a key (an emptied field removes the key)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Pause updates (optional)",
+            "data": {
+              "days": "Whole days",
+              "start": "Daily pause starts",
+              "end": "Daily pause ends",
+              "first": "From (inclusive)",
+              "last": "Through (inclusive)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Choose at least one line.",
-      "no_station_selected": "Choose at least one station."
+      "no_station_selected": "Choose at least one station.",
+      "invalid_pause": "Check both ends of each time or date range."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Stop",
           "description": "Refresh only the network of this stop (all networks if empty)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "Monday",
+        "2": "Tuesday",
+        "3": "Wednesday",
+        "4": "Thursday",
+        "5": "Friday",
+        "6": "Saturday",
+        "7": "Sunday"
       }
     }
   }

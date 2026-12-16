@@ -99,6 +99,18 @@
           "max_departures": "Liczba najbliższych odjazdów w atrybutach czujnika przystanku, wyświetlanych przez kartę.",
           "api_key": "Pozostaw puste, aby używać API otwartych danych bez klucza (wyczyszczenie pola usuwa klucz).",
           "mobility": "Śledzone z przystankiem: rowery i wolne stojaki, wolne miejsca. Najbliższe najpierw; każde ma czujnik i pojawia się na karcie."
+        },
+        "sections": {
+          "pause": {
+            "name": "Wstrzymaj aktualizacje (opcjonalnie)",
+            "data": {
+              "days": "Całe dni",
+              "start": "Początek codziennej przerwy",
+              "end": "Koniec codziennej przerwy",
+              "first": "Od (włącznie)",
+              "last": "Do (włącznie)"
+            }
+          }
         }
       },
       "stations": {
@@ -111,12 +123,25 @@
         "data_description": {
           "mobility": "Każda śledzona stacja ma czujnik: rowery i wolne stojaki albo wolne miejsca.",
           "api_key": "Pozostaw puste, aby używać API otwartych danych bez klucza (wyczyszczenie pola usuwa klucz)."
+        },
+        "sections": {
+          "pause": {
+            "name": "Wstrzymaj aktualizacje (opcjonalnie)",
+            "data": {
+              "days": "Całe dni",
+              "start": "Początek codziennej przerwy",
+              "end": "Koniec codziennej przerwy",
+              "first": "Od (włącznie)",
+              "last": "Do (włącznie)"
+            }
+          }
         }
       }
     },
     "error": {
       "no_line_selected": "Wybierz co najmniej jedną linię.",
-      "no_station_selected": "Wybierz co najmniej jedną stację."
+      "no_station_selected": "Wybierz co najmniej jedną stację.",
+      "invalid_pause": "Sprawdź początek i koniec każdego zakresu."
     }
   },
   "device": {
@@ -162,6 +187,19 @@
           "name": "Przystanek",
           "description": "Odśwież tylko sieć tego przystanku (wszystkie sieci, jeśli puste)."
         }
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "1": "poniedziałek",
+        "2": "wtorek",
+        "3": "środa",
+        "4": "czwartek",
+        "5": "piątek",
+        "6": "sobota",
+        "7": "niedziela"
       }
     }
   }
