@@ -11,6 +11,8 @@ export var TRANSPORT_DEFAULTS = {
   show_refresh: true,
   illustration_theme: 'auto',
   max_departures: 5,
+  // false: one row per departure, in time order, instead of one per line and destination (YAML only).
+  group_departures: true,
   time_format: 'relative',
 };
 

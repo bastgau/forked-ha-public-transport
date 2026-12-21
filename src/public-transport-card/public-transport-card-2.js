@@ -361,8 +361,10 @@ export class TransportCard extends HTMLElement {
     html += `<div class="toolbar">${bar}${status ? `<span class="chip ${status.cls}${status.n ? ' has-alerts' : ''}" title="${transportEsc(status.text)}"><span class="dot"></span>${transportIcon('alert', 'cicon')}<span class="t">${transportEsc(status.text)}</span></span>` : ''}</div>`;
     html += this._notes(sel, t);
     var rest = deps.slice(1);
+    var max = Math.max(1, this._config.max_departures);
+    var rows = this._config.group_departures === false ? rest.slice(0, max).map((d) => ({ first: d, deps: [d] })) : this._groups(rest, max, 3);
     html += rest.length
-      ? `<div class="departures">${this._groups(rest, Math.max(1, this._config.max_departures), 3).map((g) => this._renderRow(g, t, now)).join('')}</div>`
+      ? `<div class="departures">${rows.map((g) => this._renderRow(g, t, now)).join('')}</div>`
       : '';
     if (this._config.show_nearby) html += this._renderNearby(sel, t);
     if (this._config.show_alerts) {
