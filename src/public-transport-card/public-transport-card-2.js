@@ -358,7 +358,8 @@ export class TransportCard extends HTMLElement {
       ? `<div class="tabs" role="tablist">${tabs.map((tab) => `<span class="tab${tab.key === tabKey ? ' active' : ''}" role="tab" tabindex="0" aria-selected="${tab.key === tabKey}" ` +
         `data-action="tab" data-tab="${transportEsc(tab.key)}" data-focus="tab:${transportEsc(tab.key)}">${tab.mode ? transportIcon(tab.mode) : ''}<span>${transportEsc(tab.label)}</span></span>`).join('')}</div>`
       : `<span class="then">${transportEsc(t.following)}</span>`;
-    html += `<div class="toolbar">${bar}${status ? `<span class="chip ${status.cls}${status.n ? ' has-alerts' : ''}" title="${transportEsc(status.text)}"><span class="dot"></span>${transportIcon('alert', 'cicon')}<span class="t">${transportEsc(status.text)}</span></span>` : ''}</div>`;
+    // Alone on its line, "Then" shows only above following departures.
+    if (tabs.length || status?.n || deps.length > 1) html += `<div class="toolbar">${bar}${status?.n ? `<span class="chip ${status.cls} has-alerts" title="${transportEsc(status.text)}"><span class="dot"></span>${transportIcon('alert', 'cicon')}<span class="t">${transportEsc(status.text)}</span></span>` : ''}</div>`;
     html += this._notes(sel, t);
     var rest = deps.slice(1);
     var max = Math.max(1, this._config.max_departures);
