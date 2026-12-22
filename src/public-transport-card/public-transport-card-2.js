@@ -535,7 +535,8 @@ export class TransportCard extends HTMLElement {
     var c = this._config;
     var names = stops.map((s) => s.st?.attributes?.stop_name).filter(Boolean);
     var stopName = names.length && names.every((n) => n === names[0]) ? names[0] : '';
-    var first = c.title ? stopName : stops.length === 1 ? stops[0].st?.attributes?.network : '';
+    // `subtitle` (YAML only) replaces the line under the title; an empty one hides it.
+    var first = c.subtitle ?? (c.title ? stopName : stops.length === 1 ? stops[0].st?.attributes?.network : '');
     return `<div class="trow"><div class="name">${transportEsc(c.title || stopName || t.default_title)}</div>${pill}</div>` +
       (first ? `<div class="stats">${transportEsc(first)}</div>` : '') +
       (this._refreshError ? `<div class="stats error">${transportEsc(this._refreshError)}</div>` : '');
