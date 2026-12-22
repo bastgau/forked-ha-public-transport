@@ -509,33 +509,32 @@ export class TransportCard extends HTMLElement {
     // The text keeps clear of the buttons at the top right (24 px each, 4 px apart; the alert chip about 44 px).
     var tw = (tools.match(/<button /g) || []).length * 28 + (tools.includes('class="chip') ? 48 : 0);
     var pill = this._headerPill(stops, next, status, t);
-    var text = mini ? this._miniText(next, t, now, pill, status === 'late') : this._bannerText(stops, t, now, pill);
+    var text = mini ? this._miniText(next, t, now, pill, status === 'late') : this._bannerText(stops, t, pill);
     return `<div class="banner ${mode}${transportIsNight(this._hass, c) ? ' night' : ''}${scene ? '' : ' plain'} st-${status}" style="--tw:${tw + 9}px">` +
       `${scene ? `<div class="ground g-${mode === 'bus' ? 'road' : 'rail'}"></div>` : ''}${scene}<div class="htext">${icon}<div class="titles">${text}</div></div>` +
       `${tools ? `<div class="tools">${tools}</div>` : ''}</div>`;
   }
 
   // The status pill on the banner's title row, in the colour of the header icon (see _headerStatus): the disruption,
-  // the delay of the next departure, timetable only, or no departure (nothing when it is in real time and on time).
+  // the delay of the next departure, or timetable only. Nothing when it is in real time and on time, nor without any
+  // departure.
   _headerPill(stops, next, status, t) {
     var text;
     if (status === 'disrupted') {
       var level = this._alertLevel(stops);
       text = level >= 2 ? t[`level_${Math.min(3, level)}`] : t.offline;
     } else if (status === 'late') text = transportFill(t.late_short, { n: Number(next.delay) || 0 });
-    else if (status === 'none') text = t.no_departures_short;
-    else if (next.realtime) return '';
+    else if (status === 'none' || next.realtime) return '';
     else text = t.timetable;
     return `<span class="hpill" title="${transportEsc(text)}"><span class="dot"></span><span class="t">${transportEsc(text)}</span></span>`;
   }
 
   // The stop's name (or the title) and its status pill, then the network (or the stop under a title) and a failed refresh.
-  _bannerText(stops, t, now, pill = '') {
+  _bannerText(stops, t, pill = '') {
     var c = this._config;
     var names = stops.map((s) => s.st?.attributes?.stop_name).filter(Boolean);
     var stopName = names.length && names.every((n) => n === names[0]) ? names[0] : '';
-    var deps = this._merged(stops, now);
-    var first = [deps.length ? '' : t.no_departures_short, c.title ? stopName : stops.length === 1 ? stops[0].st?.attributes?.network : ''].filter(Boolean).join(' · ');
+    var first = c.title ? stopName : stops.length === 1 ? stops[0].st?.attributes?.network : '';
     return `<div class="trow"><div class="name">${transportEsc(c.title || stopName || t.default_title)}</div>${pill}</div>` +
       (first ? `<div class="stats">${transportEsc(first)}</div>` : '') +
       (this._refreshError ? `<div class="stats error">${transportEsc(this._refreshError)}</div>` : '');
