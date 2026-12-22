@@ -91,12 +91,14 @@
           "lines": "Lignes",
           "scan_interval": "Intervalle de mise à jour",
           "max_departures": "Départs conservés",
+          "hide_patterns": "Départs à masquer (facultatif)",
           "api_key": "Clé d'API (facultative)",
           "mobility": "Stations vélo et parcs relais"
         },
         "data_description": {
           "scan_interval": "Tous les arrêts du réseau sont mis à jour en une seule requête, à l'intervalle le plus court de ses arrêts.",
           "max_departures": "Nombre de prochains départs dans les attributs du capteur de l'arrêt, affichés par la carte.",
+          "hide_patterns": "Un motif par champ. * remplace n'importe quel texte, ? un seul caractère ; la casse et les accents sont ignorés. Le motif porte sur la destination entière (*Dépôt*) ou sur la ligne et la destination (C4 *Gare*). Les départs masqués disparaissent des capteurs et de la carte.",
           "api_key": "Laissez vide pour utiliser l'API open data sans clé (vider le champ retire la clé).",
           "mobility": "Suivis avec l’arrêt : vélos et places libres, places de parking libres. Les plus proches d’abord ; chacun a un capteur et s’affiche sur la carte."
         },

@@ -45,14 +45,14 @@ class StopSensor(PublicTransportEntity, SensorEntity):
 
     @property
     def native_value(self) -> datetime | None:
-        departures = self.coordinator.departures_for(self.stop, self.line_ids)
+        departures = self.departures(self.line_ids)
         return departures[0].departure if departures else None
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         coordinator = self.coordinator
         limit = int(self.entry.options.get(CONF_MAX_DEPARTURES, DEFAULT_MAX_DEPARTURES))
-        departures = coordinator.departures_for(self.stop, self.line_ids)[:limit]
+        departures = self.departures(self.line_ids)[:limit]
         lines = [self.line(lid) for lid in self.line_ids]
         return {
             "config_entry_id": self.entry.entry_id,
@@ -91,12 +91,12 @@ class LineSensor(PublicTransportEntity, SensorEntity):
 
     @property
     def native_value(self) -> datetime | None:
-        departures = self.coordinator.departures_for(self.stop, [self.line_id])
+        departures = self.departures([self.line_id])
         return departures[0].departure if departures else None
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        departures = self.coordinator.departures_for(self.stop, [self.line_id])
+        departures = self.departures([self.line_id])
         line = self.line(self.line_id)
         first = departures[0] if departures else None
         return {

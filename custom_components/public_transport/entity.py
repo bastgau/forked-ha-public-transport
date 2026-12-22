@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+from fnmatch import fnmatchcase
 from typing import Any
 
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import CONF_LINES, DOMAIN
+from .const import CONF_HIDE_PATTERNS, CONF_LINES, DOMAIN
 from .coordinator import NetworkCoordinator, PublicTransportConfigEntry
 from .providers import Alert, Departure, Line, Stop
+from .providers.base import fold
 
 
 class PublicTransportEntity(CoordinatorEntity[NetworkCoordinator]):
@@ -59,6 +61,23 @@ class PublicTransportEntity(CoordinatorEntity[NetworkCoordinator]):
         return self.coordinator.lines.get(line_id) or Line(
             id=line_id, short_name=fallback or names.get(line_id, line_id)
         )
+
+    def departures(self, line_ids: list[str]) -> list[Departure]:
+        """The coming departures of these lines at the stop, without those hidden by the device's patterns.
+
+        `*` stands for any text and `?` for one character, whatever the case and the accents; a pattern applies to the
+        whole destination, or to the line and the destination ("C4 Gare*").
+        """
+        found = self.coordinator.departures_for(self.stop, line_ids)
+        patterns = [fold(p).replace("[", "[[]") for p in self.entry.options.get(CONF_HIDE_PATTERNS, [])]
+        if not patterns:
+            return found
+        return [d for d in found if not self._hidden(d, patterns)]
+
+    def _hidden(self, departure: Departure, patterns: list[str]) -> bool:
+        destination = fold(departure.destination or "").strip()
+        line = fold(self.line(departure.line_id, departure.line).short_name)
+        return any(fnmatchcase(text, p) for p in patterns for text in (destination, f"{line} {destination}"))
 
     def departure_dict(self, departure: Departure) -> dict[str, Any]:
         line = self.line(departure.line_id, departure.line)

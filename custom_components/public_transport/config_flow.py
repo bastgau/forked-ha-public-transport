@@ -30,6 +30,7 @@ from homeassistant.util.location import distance as geo_distance
 
 from . import entry_stop, is_mobility_entry, provider_options
 from .const import (
+    CONF_HIDE_PATTERNS,
     CONF_KIND,
     CONF_LINES,
     CONF_MAX_DEPARTURES,
@@ -450,6 +451,8 @@ class PublicTransportOptionsFlow(OptionsFlow):
                     CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL]),
                     CONF_MAX_DEPARTURES: int(user_input[CONF_MAX_DEPARTURES]),
                 }
+                if patterns := [p.strip() for p in user_input.get(CONF_HIDE_PATTERNS) or [] if p.strip()]:
+                    options[CONF_HIDE_PATTERNS] = patterns
                 if stations or followed:
                     picked = list(user_input.get(CONF_MOBILITY) or [])
                     known: dict[str, str] = {**entry.options.get(CONF_MOBILITY_NAMES, {})}
@@ -477,6 +480,9 @@ class PublicTransportOptionsFlow(OptionsFlow):
                 vol.Required(
                     CONF_MAX_DEPARTURES, default=current.get(CONF_MAX_DEPARTURES, DEFAULT_MAX_DEPARTURES)
                 ): NumberSelector(NumberSelectorConfig(min=1, max=20, step=1, mode=NumberSelectorMode.BOX)),
+                vol.Optional(
+                    CONF_HIDE_PATTERNS, description={"suggested_value": current.get(CONF_HIDE_PATTERNS, [])}
+                ): TextSelector(TextSelectorConfig(multiple=True)),
                 vol.Optional(CONF_API_KEY, description={"suggested_value": api_key}): PASSWORD,
             }
         )

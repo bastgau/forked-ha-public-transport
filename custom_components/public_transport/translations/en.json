@@ -91,12 +91,14 @@
           "lines": "Lines",
           "scan_interval": "Update interval",
           "max_departures": "Departures kept",
+          "hide_patterns": "Hidden departures (optional)",
           "api_key": "API key (optional)",
           "mobility": "Bike stations and park-and-rides"
         },
         "data_description": {
           "scan_interval": "Every stop of the network is updated in one request, at the shortest interval of its stops.",
           "max_departures": "Number of coming departures in the stop sensor's attributes, shown by the card.",
+          "hide_patterns": "One pattern per field. * stands for any text, ? for one character; case and accents are ignored. The pattern applies to the whole destination (*Depot*) or to the line and the destination (C4 *Station*). Hidden departures are removed from the sensors and the card.",
           "api_key": "Leave empty to use the open data API without a key (an emptied field removes the key).",
           "mobility": "Followed with the stop: bikes and free docks, free spaces. Nearest first; each one gets a sensor and shows on the card."
         },

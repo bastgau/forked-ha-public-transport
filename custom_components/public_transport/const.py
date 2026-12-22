@@ -19,6 +19,8 @@ CONF_STOP: Final = "stop"
 CONF_PAUSE: Final = "pause"
 CONF_SCAN_INTERVAL: Final = "scan_interval"
 CONF_MAX_DEPARTURES: Final = "max_departures"
+# Departures hidden on the stop's device: patterns on the destination, or on the line and the destination.
+CONF_HIDE_PATTERNS: Final = "hide_patterns"
 # Bike-share stations and park-and-rides followed with the stop (keys "bike:<id>" / "park:<id>"), on networks that
 # publish them (Provider.has_mobility).
 CONF_MOBILITY: Final = "mobility"
