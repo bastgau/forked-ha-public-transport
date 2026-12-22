@@ -516,7 +516,7 @@ export class TransportCard extends HTMLElement {
   }
 
   // The status pill on the banner's title row, in the colour of the header icon (see _headerStatus): the disruption,
-  // the delay of the next departure, real time or timetable only, or no departure.
+  // the delay of the next departure, timetable only, or no departure (nothing when it is in real time and on time).
   _headerPill(stops, next, status, t) {
     var text;
     if (status === 'disrupted') {
@@ -524,22 +524,21 @@ export class TransportCard extends HTMLElement {
       text = level >= 2 ? t[`level_${Math.min(3, level)}`] : t.offline;
     } else if (status === 'late') text = transportFill(t.late_short, { n: Number(next.delay) || 0 });
     else if (status === 'none') text = t.no_departures_short;
-    else text = next.realtime ? t.realtime : t.timetable;
+    else if (next.realtime) return '';
+    else text = t.timetable;
     return `<span class="hpill" title="${transportEsc(text)}"><span class="dot"></span><span class="t">${transportEsc(text)}</span></span>`;
   }
 
-  // The stop's name (or the title) and its status pill, then the number of departures and the share in real time.
+  // The stop's name (or the title) and its status pill, then the network (or the stop under a title) and a failed refresh.
   _bannerText(stops, t, now, pill = '') {
     var c = this._config;
     var names = stops.map((s) => s.st?.attributes?.stop_name).filter(Boolean);
     var stopName = names.length && names.every((n) => n === names[0]) ? names[0] : '';
     var deps = this._merged(stops, now);
-    var live = deps.filter((d) => d.realtime).length;
-    var first = [deps.length ? transportFill(t.departures_count, { n: deps.length }) : t.no_departures_short, c.title ? stopName : stops.length === 1 ? stops[0].st?.attributes?.network : ''];
-    var second = this._refreshError || (deps.length ? transportFill(t.realtime_share, { n: Math.round((live * 100) / deps.length) }) : '');
+    var first = [deps.length ? '' : t.no_departures_short, c.title ? stopName : stops.length === 1 ? stops[0].st?.attributes?.network : ''].filter(Boolean).join(' · ');
     return `<div class="trow"><div class="name">${transportEsc(c.title || stopName || t.default_title)}</div>${pill}</div>` +
-      `<div class="stats">${transportEsc(first.filter(Boolean).join(' · '))}</div>` +
-      (second ? `<div class="stats${this._refreshError ? ' error' : ''}">${transportEsc(second)}</div>` : '');
+      (first ? `<div class="stats">${transportEsc(first)}</div>` : '') +
+      (this._refreshError ? `<div class="stats error">${transportEsc(this._refreshError)}</div>` : '');
   }
 
   // Mini card: the line and its destination with the status pill, the countdown with the real-time sign, then the
