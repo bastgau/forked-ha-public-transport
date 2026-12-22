@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.0 - 2026-12-22
+
+### Features
+- Add detail to the transit stop in the illustrated header.
+
 ## 1.11.0 - 2026-12-17
 
 ### Features

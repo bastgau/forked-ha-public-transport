@@ -78,5 +78,5 @@ export function transportSceneSvg(mode, state, color, text, line, live, board, s
     `<g transform="translate(186 74)"><rect class="pole" x="-1" y="-28" width="2" height="28"/><rect class="pole" x="-15" y="-28" width="30" height="2.4" rx="1"/>` +
     `${waves}<rect class="board" x="-13" y="-25.6" width="26" height="11" rx="1.5"/><text class="bline" x="-11" y="-18.2" fill="${color}">${label}</text>` +
     `<text class="bmin${state === 'arriving' ? ' blink' : ''}" x="11" y="-18.2" text-anchor="end">${transportEsc(board)}</text>${tag}${sign}</g>` +
-    `<g class="veh ${state}"><g transform="${at}">${vehicle}</g></g></g></svg>`;
+    `<path d="M90 76h109" stroke="#fff" stroke-dasharray="6 4" opacity=".64"/><path d="M172 48h27" stroke="#fff" opacity=".45"/><path d="M173 73v-7h9v7m-9 -4h9" fill="none" stroke="#6b8494" stroke-width="1.7"/><g class="veh ${state}"><g transform="${at}">${vehicle}</g></g></g></svg>`;
 }
