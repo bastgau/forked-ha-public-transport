@@ -1,0 +1,53 @@
+name: Forked release
+
+# Run by hand (Actions -> Forked release -> Run workflow): builds the card from the chosen branch, then publishes a
+# pre-release with public_transport.zip. The version entered is both the tag and the title.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version: tag and title of the release, for example v1.11.0-forked.1"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forked-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check the version
+        run: |
+          if [[ ! "$VERSION" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || ! git check-ref-format "refs/tags/$VERSION"; then
+            echo "::error::Invalid version: use for example v1.11.0-forked.1"
+            exit 1
+          fi
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$VERSION")" ]; then
+            echo "::error::The tag $VERSION already exists: choose another version"
+            exit 1
+          fi
+
+      - name: Build the frontend
+        uses: ./.github/actions/build-frontend
+
+      - name: Split the translations
+        run: node scripts/split-frontend.mjs
+
+      - name: Build the zip
+        run: |
+          (cd custom_components/public_transport && zip -r ../../public_transport.zip . -x "__pycache__/*")
+          unzip -l public_transport.zip frontend/public-transport-card.js manifest.json
+
+      - name: Publish the pre-release
+        run: gh release create "$VERSION" public_transport.zip --prerelease --title "$VERSION" --notes "" --target "$GITHUB_SHA"
