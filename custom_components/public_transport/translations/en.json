@@ -52,7 +52,11 @@
         "title": "Lines to follow",
         "description": "Lines serving {stop}. Each line followed gets its own sensor.",
         "data": {
-          "lines": "Lines"
+          "lines": "Lines",
+          "name": "Name"
+        },
+        "data_description": {
+          "name": "This stop is already followed: name this device to tell it from the others. The name also shows on the card."
         }
       },
       "mobility": {

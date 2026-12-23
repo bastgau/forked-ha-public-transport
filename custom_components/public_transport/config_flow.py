@@ -8,7 +8,7 @@ from typing import Any
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
-from homeassistant.const import CONF_API_KEY
+from homeassistant.const import CONF_API_KEY, CONF_NAME
 from homeassistant.core import callback
 from homeassistant.data_entry_flow import section
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -132,6 +132,8 @@ class PublicTransportConfigFlow(ConfigFlow, domain=DOMAIN):
         self._stops: dict[str, Stop] = {}
         self._hints: dict[str, tuple[list[str], list[str]]] = {}
         self._stop: Stop | None = None
+        # Suggested name of another device on a stop already followed.
+        self._suggested_name: str | None = None
         self._lines: list[Line] = []
         self._catalog: list[GtfsNetwork] | None = None
         self._networks: dict[str, GtfsNetwork] = {}
@@ -326,8 +328,15 @@ class PublicTransportConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             stop = self._stops[user_input[CONF_STOP]]
-            await self.async_set_unique_id(f"{self._provider().key}_{stop.key}")
-            self._abort_if_unique_id_configured()
+            # A stop can be followed several times, each with its own lines and hidden departures.
+            unique_id = base_id = f"{self._provider().key}_{stop.key}"
+            taken = {entry.unique_id for entry in self._async_current_entries()}
+            number = 1
+            while unique_id in taken:
+                number += 1
+                unique_id = f"{base_id}_{number}"
+            await self.async_set_unique_id(unique_id)
+            self._suggested_name = f"{stop.name} {number}" if number > 1 else None
             try:
                 self._lines = await self._provider().lines_at_stop(stop)
             except ProviderError:
@@ -371,8 +380,11 @@ class PublicTransportConfigFlow(ConfigFlow, domain=DOMAIN):
                     data[CONF_API_KEY] = self._api_key
                 if self._network:
                     data[CONF_NETWORK] = self._network.as_dict()
+                name = stop.name
+                if self._suggested_name:
+                    name = data[CONF_NAME] = (user_input.get(CONF_NAME) or "").strip() or self._suggested_name
                 return self.async_create_entry(
-                    title=f"{self._provider().network_name} {stop.name}",
+                    title=f"{self._provider().network_name} {name}",
                     data=data,
                     options={CONF_LINES: selected},
                 )
@@ -381,6 +393,8 @@ class PublicTransportConfigFlow(ConfigFlow, domain=DOMAIN):
                 vol.Required(CONF_LINES, default=[line.id for line in self._lines]): _lines_selector(self._lines),
             }
         )
+        if self._suggested_name:
+            schema = schema.extend({vol.Required(CONF_NAME, default=self._suggested_name): TextSelector()})
         return self.async_show_form(
             step_id="lines",
             data_schema=schema,

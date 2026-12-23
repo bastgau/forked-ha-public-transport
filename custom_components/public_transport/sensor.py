@@ -60,7 +60,7 @@ class StopSensor(PublicTransportEntity, SensorEntity):
             "network": coordinator.provider.network_name,
             "logo": coordinator.logo,
             "stop_id": self.stop.id,
-            "stop_name": self.stop.name,
+            "stop_name": self.stop_name,
             "stop_city": self.stop.city,
             "mode": self.stop.mode,
             "lines": [
@@ -102,7 +102,7 @@ class LineSensor(PublicTransportEntity, SensorEntity):
         return {
             "config_entry_id": self.entry.entry_id,
             "network": self.coordinator.provider.network_name,
-            "stop_name": self.stop.name,
+            "stop_name": self.stop_name,
             "mode": line.mode or self.stop.mode,
             "line_id": self.line_id,
             "line": line.short_name,

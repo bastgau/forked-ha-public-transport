@@ -52,7 +52,11 @@
         "title": "Lignes à suivre",
         "description": "Lignes desservant {stop}. Chaque ligne suivie a son propre capteur.",
         "data": {
-          "lines": "Lignes"
+          "lines": "Lignes",
+          "name": "Nom"
+        },
+        "data_description": {
+          "name": "Cet arrêt est déjà suivi : donnez un nom à cet appareil pour le distinguer des autres. Il s'affiche aussi sur la carte."
         }
       },
       "mobility": {

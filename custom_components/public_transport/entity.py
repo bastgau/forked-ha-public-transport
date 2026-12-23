@@ -5,6 +5,7 @@ from __future__ import annotations
 from fnmatch import fnmatchcase
 from typing import Any
 
+from homeassistant.const import CONF_NAME
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
@@ -40,7 +41,7 @@ class PublicTransportEntity(CoordinatorEntity[NetworkCoordinator]):
             return
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
-            name=f"{provider.network_name} {stop.name}",
+            name=f"{provider.network_name} {self.stop_name}",
             manufacturer=provider.network_name,
             model=stop.mode.capitalize(),
             entry_type=DeviceEntryType.SERVICE,
@@ -51,6 +52,11 @@ class PublicTransportEntity(CoordinatorEntity[NetworkCoordinator]):
     def available(self) -> bool:
         # Unavailable until the first departures of the network are fetched (in the background, after setup).
         return super().available and self.coordinator.data is not None
+
+    @property
+    def stop_name(self) -> str:
+        """The stop's name, or the one given to another device on the same stop."""
+        return self.entry.data.get(CONF_NAME) or self.stop.name
 
     @property
     def line_ids(self) -> list[str]:
